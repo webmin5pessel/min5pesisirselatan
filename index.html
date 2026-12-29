@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal Resmi MIN 5 Pesisir Selatan — Madrasah Ramah Anak di Kecamatan Bayang, Kabupaten Pesisir Selatan, Sumatera Barat." />
   <title>MIN 5 Pesisir Selatan — Portal Resmi Madrasah</title>
+  <link rel="icon" href="logo-min5.png" type="image/png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,7 +42,7 @@
       <div class="flex items-center gap-2 shrink-0">
         <a href="#ppdb" class="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">Info PPDB</a>
         <button id="adminBtn" onclick="openAdminModal()" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-950 text-sm font-bold transition">Panel Admin</button>
-        <button id="navLogoutBtn" onclick="logoutAdmin()" class="hidden px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">Logout Admin</button>
+        <button id="navLogoutBtn" onclick="logoutAdmin()" class="hidden px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">Logout</button>
       </div>
     </div>
   </header>
@@ -60,7 +62,7 @@
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="#direktori" class="px-5 py-3 rounded-xl bg-white text-emerald-900 font-bold text-sm hover:bg-emerald-50 transition">Lihat Direktori GTK &amp; Siswa</a>
-          <a href="#ppdb" class="px-5 py-3 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition">Daftar PPDB</a>
+          <a id="heroPpdbBtn" href="#ppdb" class="px-5 py-3 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition">Daftar PPDB</a>
         </div>
       </div>
 
@@ -110,12 +112,16 @@
     </div>
   </section>
 
-  <!-- PROGRAM -->
+  <!-- PROGRAM KEGIATAN -->
   <section id="program" class="bg-white border-y border-slate-200 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Pembinaan Karakter &amp; Pengembangan Bakat Siswa</h2>
-        <p class="text-slate-600 mt-2">Didukung suasana pesisir yang sejuk dan nyaman, siswa dibimbing untuk aktif berkarya di berbagai bidang.</p>
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Ekstrakurikuler &amp; Pembinaan</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pembinaan Karakter &amp; Pengembangan Bakat Siswa</h2>
+          <p class="text-slate-600 mt-2">Klik salah satu kartu program di bawah untuk melihat detail kegiatan, jadwal, pembina, dan dokumentasi foto.</p>
+        </div>
+        <button id="btnManageProgram" onclick="openAdminTab('program', 'add')" class="hidden no-print px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">+ Tambah Program</button>
       </div>
       <div id="programGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </div>
@@ -125,13 +131,14 @@
   <section id="direktori" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Dashboard Data Madrasah • Tahun 2026</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Dashboard Data Madrasah • Tahun <span id="dirYearLabel">2026</span></div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Direktori Guru, Pegawai &amp; Peserta Didik</h2>
         <p class="text-sm text-slate-600 mt-1">Nomor identitas sensitif disamarkan (<code class="text-emerald-700 font-semibold">xxx</code> di akhir) untuk perlindungan privasi publik.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <button id="tabGuru" onclick="switchDirTab('guru')" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold transition">Data Guru &amp; Pegawai (<span id="countGuru">0</span>)</button>
         <button id="tabSiswa" onclick="switchDirTab('siswa')" class="px-4 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-sm font-bold transition">Data Peserta Didik (<span id="countSiswa">0</span>)</button>
+        <button id="btnManageDir" onclick="openAdminTab(currentDirTab === 'guru' ? 'guru' : 'siswa')" class="hidden no-print px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-sm font-bold transition">Kelola Data</button>
       </div>
     </div>
 
@@ -173,19 +180,22 @@
   <section id="ppdb" class="hero-grad text-white py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-5">
-        <h2 class="text-3xl sm:text-4xl font-extrabold">Bergabunglah Bersama Keluarga Besar MIN 5 Pesisir Selatan</h2>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
+          <span>PPDB Tahun Pelajaran <span id="ppdbAcademicYearBadge">2026/2027</span></span>
+        </div>
+        <h2 id="ppdbHeading" class="text-3xl sm:text-4xl font-extrabold">Bergabunglah Bersama Keluarga Besar MIN 5 Pesisir Selatan</h2>
         <p class="text-emerald-50/90">Pendaftaran Peserta Didik Baru (PPDB) dapat dilakukan secara daring maupun langsung ke Tata Usaha pada jam kerja.</p>
         <div class="grid sm:grid-cols-2 gap-3.5 text-sm">
-          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>1. Isi Formulir Online</b><br><span class="text-emerald-100">Lengkapi biodata calon siswa melalui tautan resmi.</span></div>
-          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>2. Siapkan Berkas</b><br><span class="text-emerald-100">FC KK, Akta Kelahiran, dan KTP Orang Tua/Wali.</span></div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>1. Isi Formulir Online</b><br><span class="text-emerald-100">Lengkapi biodata calon siswa melalui tautan resmi Google Forms.</span></div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>2. Siapkan Berkas</b><br><span class="text-emerald-100">FC KK, Akta Kelahiran, KTP Orang Tua/Wali, dan KIP/PKH/PIP jika ada.</span></div>
           <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>3. Verifikasi ke Madrasah</b><br><span class="text-emerald-100">Serahkan berkas fisik ke panitia di Jl. Raya Pasar Baru.</span></div>
           <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>4. Daftar Ulang</b><br><span class="text-emerald-100">Pengumuman penerimaan dan penempatan kelas.</span></div>
         </div>
       </div>
       <div class="lg:col-span-5 bg-white text-slate-800 rounded-3xl p-7 shadow-xl space-y-4">
-        <h3 class="text-xl font-extrabold text-slate-900">Formulir PPDB Online</h3>
-        <p id="ppdbNote" class="text-sm text-slate-600">Gratis tanpa dipungut biaya pendaftaran.</p>
-        <a id="ppdbFormLink" href="https://forms.google.com" target="_blank" rel="noopener" class="block w-full text-center py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition">Daftar Sekarang (Google Forms)</a>
+        <h3 id="ppdbCardTitle" class="text-xl font-extrabold text-slate-900">Formulir PPDB Online TP 2026/2027</h3>
+        <p id="ppdbNote" class="text-sm text-slate-600">Gratis tanpa dipungut biaya pendaftaran. Link otomatis mengikuti tahun pendaftaran berjalan.</p>
+        <a id="ppdbFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSe1c0xfzoU2alpzcVnBIVQE5ZClqQdlzJG0DTBcw36h7Agm_g/viewform" target="_blank" rel="noopener" class="block w-full text-center py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition">Daftar Sekarang (Google Forms)</a>
         <a id="ppdbWaLink" href="https://wa.me/6281200000000" target="_blank" rel="noopener" class="block w-full text-center py-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 transition">Tanya Panitia via WhatsApp</a>
       </div>
     </div>
@@ -209,7 +219,7 @@
         <div class="text-sm text-emerald-400 font-medium">Madrasah Ramah Anak • Lingkungan Pesisir Nyaman</div>
         <p id="contactAddress" class="text-sm text-slate-400">Jl. Raya Pasar Baru, Kecamatan Bayang, Kabupaten Pesisir Selatan, Sumatera Barat</p>
         <p id="contactHours" class="text-sm text-slate-400">Senin – Sabtu: 07.30 – 13.30 WIB</p>
-        <p id="contactEmail" class="text-sm text-slate-400">MIN5Pessel@gmail.com</p>
+        <p id="contactEmail" class="text-sm text-slate-400">web-min5pessel@gmail.com</p>
         <a id="footerWaLink" href="https://wa.me/6281200000000" target="_blank" rel="noopener" class="inline-block mt-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition">WhatsApp Tata Usaha</a>
       </div>
       <div class="lg:col-span-3 space-y-2 text-sm">
@@ -229,7 +239,7 @@
       </div>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between text-xs text-slate-500 gap-2">
-      <span>© 2026 MIN 5 Pesisir Selatan. Seluruh hak cipta dilindungi.</span>
+      <span>© <span id="footerYear">2026</span> MIN 5 Pesisir Selatan. Seluruh hak cipta dilindungi.</span>
       <span id="syncStatusFooter">Mode Lokal</span>
     </div>
   </footer>
@@ -240,7 +250,7 @@
       <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-lg">Panel Admin Website MIN 5 Pesisir Selatan</h3>
-          <p class="text-xs text-emerald-100">Kelola Galeri, Berita, Guru, Siswa, Profil &amp; Sinkron Online</p>
+          <p class="text-xs text-emerald-100">Kelola Program, Berita, Galeri, Guru, Siswa, Profil &amp; Sinkron Online</p>
         </div>
         <div class="flex items-center gap-2">
           <button id="headerLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold transition">Logout Admin</button>
@@ -271,6 +281,71 @@
     </div>
   </div>
 
+  <!-- MODAL DETAIL PROGRAM (PENGUNJUNG) -->
+  <div id="programDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
+    <div class="max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 my-6">
+      <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-emerald-200 font-bold">Detail Program Kegiatan</div>
+          <h3 id="pdTitle" class="font-extrabold text-lg">Nama Program</h3>
+        </div>
+        <button onclick="closeProgramDetail()" class="px-3 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-950 text-sm font-bold">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="pdImageWrap" class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 hidden">
+          <img id="pdImage" alt="Dokumentasi Program" class="w-full h-56 object-cover">
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-[11px] font-bold uppercase text-emerald-800">Jadwal / Tanggal Kegiatan</div>
+            <div id="pdDate" class="font-semibold text-slate-900 mt-0.5">-</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="text-[11px] font-bold uppercase text-sky-800">Pembina Utama</div>
+            <div id="pdCoach" class="font-semibold text-slate-900 mt-0.5">-</div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+          <div class="text-[11px] font-bold uppercase text-slate-600">Staf / Guru Pendamping</div>
+          <div id="pdStaff" class="text-slate-800 mt-0.5">-</div>
+        </div>
+        <div class="text-sm text-slate-700 leading-relaxed space-y-1">
+          <div class="text-[11px] font-bold uppercase text-slate-600">Deskripsi &amp; Materi Kegiatan</div>
+          <p id="pdDesc"></p>
+        </div>
+        <div class="flex flex-wrap justify-end gap-2 pt-2">
+          <button id="pdEditBtn" onclick="editProgramFromModal()" class="hidden px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold">Edit Program Ini</button>
+          <button onclick="closeProgramDetail()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL BERITA (PENGUNJUNG) -->
+  <div id="newsDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
+    <div class="max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 my-6">
+      <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span id="ndTag" class="px-2.5 py-1 rounded-full bg-white/20">Pengumuman</span>
+          <span id="ndDate" class="text-emerald-100">-</span>
+        </div>
+        <button onclick="closeNewsDetail()" class="px-3 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-950 text-sm font-bold">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="ndImageWrap" class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 hidden">
+          <img id="ndImage" alt="Gambar Berita" class="w-full h-56 object-cover">
+        </div>
+        <h3 id="ndTitle" class="font-extrabold text-xl text-slate-900">Judul Berita</h3>
+        <div id="ndAuthor" class="text-xs text-slate-500 font-semibold"></div>
+        <div id="ndBody" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+        <div class="flex flex-wrap justify-end gap-2 pt-2">
+          <button id="ndEditBtn" onclick="editNewsFromModal()" class="hidden px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold">Edit Berita Ini</button>
+          <button onclick="closeNewsDetail()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL PEMUTAR VIDEO -->
   <div id="videoModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm p-4 flex items-center justify-center">
     <div class="max-w-3xl w-full bg-slate-900 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
@@ -283,19 +358,25 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'min5_pessel_portal_final_v1';
-    const AUTH_KEY = 'min5_pessel_admin_auth_final_v1';
+    const STORAGE_KEY = 'min5_pessel_portal_final_v2';
+    const AUTH_KEY = 'min5_pessel_admin_auth_final_v2';
+    const PPDB_FORM_PERMANENT = 'https://docs.google.com/forms/d/e/1FAIpQLSe1c0xfzoU2alpzcVnBIVQE5ZClqQdlzJG0DTBcw36h7Agm_g/viewform';
 
-    // Opsional: isi langsung jika ingin sinkron otomatis tanpa buka tab Sinkron di admin
+    // Konfigurasi default Cloud Sync (isi URL /exec Google Apps Script & Token jika sudah deploy)
     const CLOUD_CONFIG_DEFAULT = {
-      provider: 'jsonbin', // 'jsonbin' atau 'apps_script'
+      provider: 'apps_script', // 'apps_script' atau 'jsonbin'
       endpointUrl: '',
-      apiKey: ''
+      apiKey: '' // Untuk apps_script: isi dengan ADMIN_TOKEN
     };
 
     const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="#1e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="22">Foto Belum Tersedia di Repo</text></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="#1e293b"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="22">Foto Belum Tersedia</text></svg>'
     );
+
+    function getAcademicYearString() {
+      const y = new Date().getFullYear();
+      return `${y}/${y + 1}`;
+    }
 
     function applySmartImage(img, primaryUrl, extraCandidates = []) {
       if (!img) return;
@@ -414,8 +495,12 @@
         ],
         visi: 'Terwujudnya madrasah yang unggul dalam prestasi, berakhlak karimah, ramah anak, dan berwawasan lingkungan pesisir.',
         misi: 'Menyelenggarakan pembelajaran aktif-kreatif, membiasakan ibadah harian, memperkuat literasi & numerasi, serta membina kemandirian melalui ekstrakurikuler.',
-        ppdbNote: 'Gratis tanpa dipungut biaya pendaftaran.', ppdbUrl: 'https://forms.google.com', waNumber: '6281200000000',
-        address: 'Jl. Raya Pasar Baru, Kecamatan Bayang, Kabupaten Pesisir Selatan, Sumatera Barat', hours: 'Senin – Sabtu: 07.30 – 13.30 WIB', email: 'MIN5Pessel@gmail.com'
+        ppdbNote: 'Gratis tanpa dipungut biaya pendaftaran. Link Google Forms otomatis mengikuti Tahun Pelajaran berjalan.',
+        ppdbUrl: PPDB_FORM_PERMANENT,
+        waNumber: '6281200000000',
+        address: 'Jl. Raya Pasar Baru, Kecamatan Bayang, Kabupaten Pesisir Selatan, Sumatera Barat',
+        hours: 'Senin – Sabtu: 07.30 – 13.30 WIB',
+        email: 'web-min5pessel@gmail.com'
       },
       stats: [
         { id: 's1', value: String(EXCEL_TEACHERS.length), label: 'Guru & Tenaga Kependidikan', linkText: 'Lihat Daftar →', target: '#direktori' },
@@ -424,17 +509,49 @@
         { id: 's4', value: '6+', label: 'Program & Ekstrakurikuler', linkText: '', target: '#program' }
       ],
       programs: [
-        { id: 'p1', title: 'Tahfidz & Ibadah', desc: 'Pembiasaan shalat dhuha, hafalan surat pendek Juz 30, serta pembinaan adab Islami dalam keseharian siswa.' },
-        { id: 'p2', title: 'Pramuka Penggalang', desc: 'Gugus Depan 02.077 – 02.078 yang melatih kemandirian, disiplin PBB, pioneering, sandi, dan kerja sama tim.' },
-        { id: 'p3', title: 'Seni, Musik & Budaya', desc: 'Pengembangan bakat seni suara, pianika, drumband/lira, serta kreativitas drama dan film pendek bertema ramah anak.' },
-        { id: 'p4', title: 'Literasi & Olimpiade', desc: 'Bimbingan intensif literasi, numerasi, dan persiapan kompetisi seperti Olimpiade Madrasah Indonesia (OMI).' }
+        {
+          id: 'p1',
+          title: 'Tahfidz & Ibadah',
+          desc: 'Pembiasaan shalat dhuha, hafalan surat pendek Juz 30, serta pembinaan adab Islami dalam keseharian siswa.',
+          activityDate: '2026-12-01',
+          coach: 'Erna Yulita, S.Ag',
+          staff: 'Seluruh Guru PAI & Wali Kelas',
+          image: ''
+        },
+        {
+          id: 'p2',
+          title: 'Pramuka Penggalang',
+          desc: 'Gugus Depan 02.077 – 02.078 yang melatih kemandirian, disiplin PBB, pioneering, sandi, dan kerja sama tim.',
+          activityDate: '2026-12-05',
+          coach: 'Sugihartati, S.Pd.I',
+          staff: 'Yuli Andri Malta, Rhio Arnaldo, S.Pd',
+          image: ''
+        },
+        {
+          id: 'p3',
+          title: 'Seni, Musik & Budaya',
+          desc: 'Pengembangan bakat seni suara, pianika, drumband/lira, serta kreativitas drama dan film pendek bertema ramah anak.',
+          activityDate: '2026-12-10',
+          coach: 'Cici Afriyeni, S.Pd',
+          staff: 'Tifa Wilma Putri, S.Pd',
+          image: ''
+        },
+        {
+          id: 'p4',
+          title: 'Literasi & Olimpiade',
+          desc: 'Bimbingan intensif literasi, numerasi, dan persiapan kompetisi seperti Olimpiade Madrasah Indonesia (OMI).',
+          activityDate: '2026-12-12',
+          coach: 'Fitri Susilawati, S.Pd',
+          staff: 'Wirdawati, A.Ma, Nurfazira, S.Pd',
+          image: ''
+        }
       ],
       teachers: EXCEL_TEACHERS,
       students: ALL_STUDENTS,
       news: [
-        { id: 'n1', tag: 'Pengumuman', date: 'Desember 2026', title: 'Jadwal Asesmen Sumatif Akhir Semester Ganjil 2026/2027', body: 'Kepada seluruh orang tua/wali murid, pelaksanaan Asesmen Sumatif Akhir Semester Ganjil dimulai pada minggu pertama Desember.' },
-        { id: 'n2', tag: 'Kepramukaan', date: 'November 2026', title: 'Latihan Pioneering & PBB Gudep 02.077 – 02.078', body: 'Siswa kelas 4 hingga kelas 6 antusias mengikuti praktik jembatan darurat dan latihan PBB di halaman madrasah.' },
-        { id: 'n3', tag: 'Madrasah Ramah Anak', date: 'Oktober 2026', title: 'Gerakan Lingkungan Bersih & Madrasah Anti-Perundungan', body: 'MIN 5 Pesisir Selatan terus menggalakkan budaya saling menyayangi dan menjaga kebersihan kawasan pesisir.' }
+        { id: 'n1', tag: 'Pengumuman', date: '2026-12-01', author: 'Tata Usaha MIN 5', image: '', title: 'Jadwal Asesmen Sumatif Akhir Semester Ganjil 2026/2027', body: 'Kepada seluruh orang tua/wali murid, pelaksanaan Asesmen Sumatif Akhir Semester Ganjil dimulai pada minggu pertama Desember.' },
+        { id: 'n2', tag: 'Kepramukaan', date: '2026-11-20', author: 'Pembina Pramuka', image: '', title: 'Latihan Pioneering & PBB Gudep 02.077 – 02.078', body: 'Siswa kelas 4 hingga kelas 6 antusias mengikuti praktik jembatan darurat dan latihan PBB di halaman madrasah.' },
+        { id: 'n3', tag: 'Madrasah Ramah Anak', date: '2026-10-15', author: 'Tim Ramah Anak', image: '', title: 'Gerakan Lingkungan Bersih & Madrasah Anti-Perundungan', body: 'MIN 5 Pesisir Selatan terus menggalakkan budaya saling menyayangi dan menjaga kebersihan kawasan pesisir.' }
       ],
       gallery: [
         { id: 'g1', mediaType: 'Foto Kegiatan', caption: 'Kegiatan Belajar & Makan Bergizi Siswa', url: 'guru-hero.jpg' },
@@ -445,16 +562,24 @@
 
     let state = loadState();
     let currentDirTab = 'guru';
-    let currentAdminTab = 'galeri';
+    let currentAdminTab = 'program';
     let editingContext = null;
+    let activeProgramIdx = -1;
+    let activeNewsIdx = -1;
 
     function normalizeState(p) {
       return {
         ...DEFAULT_DATA, ...p,
-        school: { ...DEFAULT_DATA.school, ...(p.school || {}) },
+        school: { ...DEFAULT_DATA.school, ...(p.school || {}), ppdbUrl: PPDB_FORM_PERMANENT },
         cloud: { ...DEFAULT_DATA.cloud, ...(p.cloud || {}) },
         teachers: Array.isArray(p.teachers) && p.teachers.length ? p.teachers : EXCEL_TEACHERS,
-        students: Array.isArray(p.students) && p.students.length ? p.students : ALL_STUDENTS
+        students: Array.isArray(p.students) && p.students.length ? p.students : ALL_STUDENTS,
+        programs: Array.isArray(p.programs) && p.programs.length ? p.programs.map(pr => ({
+          activityDate: '', coach: '', staff: '', image: '', ...pr
+        })) : DEFAULT_DATA.programs,
+        news: Array.isArray(p.news) ? p.news.map(n => ({
+          author: '', image: '', ...n
+        })) : DEFAULT_DATA.news
       };
     }
 
@@ -470,43 +595,57 @@
       const el = document.getElementById('syncStatusFooter');
       if (!el) return;
       el.textContent = text;
-      el.className = ok ? 'text-emerald-400' : 'text-amber-300';
+      el.className = ok ? 'text-emerald-400 font-semibold' : 'text-amber-300';
     }
 
     function saveState(syncToCloud = true) {
       state.updatedAt = Date.now();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
-      if (syncToCloud) pushCloudState();
+      if (syncToCloud) pushCloudState(false);
     }
 
-    function getCloudHeaders(url) {
+    function getCloudHeaders() {
       const c = state.cloud || {};
-      const h = { 'Content-Type': 'application/json' };
-      if (c.provider === 'jsonbin' && c.apiKey) h['X-Master-Key'] = c.apiKey.trim();
-      return h;
+      if (c.provider === 'jsonbin') {
+        const h = { 'Content-Type': 'application/json' };
+        if (c.apiKey) h['X-Master-Key'] = c.apiKey.trim();
+        return h;
+      }
+      // Untuk Google Apps Script gunakan text/plain agar bebas blokir preflight CORS
+      return { 'Content-Type': 'text/plain;charset=utf-8' };
     }
 
     async function pullCloudState(showAlert = false) {
       const c = state.cloud || {};
       const url = (c.endpointUrl || '').trim();
-      if (!url) { setSyncFooter('Mode Lokal (Belum terhubung Cloud Sync)', false); return; }
+      if (!url) { setSyncFooter('Mode Lokal (Atur Endpoint di Panel Admin → Sinkron Online)', false); return; }
       try {
         const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}t=${Date.now()}`, { headers: getCloudHeaders(), cache: 'no-store' });
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, {
+          method: 'GET',
+          headers: c.provider === 'jsonbin' && c.apiKey ? { 'X-Master-Key': c.apiKey.trim() } : {},
+          cache: 'no-store'
+        });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
-        const remote = json.record || json.data || json;
-        if (remote && (Array.isArray(remote.news) || Array.isArray(remote.gallery))) {
-          const localCloud = { ...state.cloud };
-          const localCreds = { ...state.creds };
-          state = normalizeState(remote);
-          state.cloud = { ...localCloud, ...(remote.cloud || {}) };
-          if (!remote.creds) state.creds = localCreds;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          renderAll();
-          setSyncFooter('Sinkron Cloud Aktif • ' + new Date().toLocaleTimeString('id-ID'), true);
+        const remote = json.record || json.data || null;
+        if (remote && (Array.isArray(remote.news) || Array.isArray(remote.programs) || Array.isArray(remote.gallery))) {
+          const remoteTs = Number(remote.updatedAt || json.updatedAt || 0);
+          if (showAlert || remoteTs === 0 || remoteTs >= Number(state.updatedAt || 0)) {
+            const localCloud = { ...state.cloud };
+            const localCreds = { ...state.creds };
+            state = normalizeState(remote);
+            state.cloud = { ...localCloud, ...(remote.cloud || {}), apiKey: localCloud.apiKey || '' };
+            state.creds = localCreds;
+            state.updatedAt = remoteTs || Date.now();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            renderAll();
+          }
+          setSyncFooter('Online Real-Time • ' + new Date().toLocaleTimeString('id-ID'), true);
           if (showAlert) alert('Data terbaru berhasil ditarik dari Cloud.');
+        } else {
+          setSyncFooter('Cloud Terhubung (Belum ada data di Sheet)', false);
         }
       } catch (err) {
         setSyncFooter('Gagal tarik Cloud (' + err.message + ')', false);
@@ -520,12 +659,19 @@
       if (!url) { setSyncFooter('Mode Lokal (Simpan di browser ini saja)', false); return; }
       setSyncFooter('Menyimpan ke Cloud...', false);
       try {
-        const payload = { ...state, creds: undefined };
-        const method = c.provider === 'jsonbin' ? 'PUT' : 'POST';
-        const res = await fetch(url, { method, headers: getCloudHeaders(), body: JSON.stringify(payload) });
+        const cleanData = { ...state, creds: undefined };
+        const isGas = c.provider === 'apps_script';
+        const bodyObj = isGas ? { token: (c.apiKey || '').trim(), data: cleanData } : cleanData;
+        const res = await fetch(url, {
+          method: isGas ? 'POST' : 'PUT',
+          headers: getCloudHeaders(),
+          body: JSON.stringify(bodyObj)
+        });
         if (!res.ok) throw new Error('HTTP ' + res.status);
+        const resp = await res.json().catch(() => ({}));
+        if (resp && resp.ok === false) throw new Error(resp.error || 'Ditolak server');
         setSyncFooter('Tersinkron Online • ' + new Date().toLocaleTimeString('id-ID'), true);
-        if (showAlert) alert('Perubahan berhasil dikirim ke Cloud.');
+        if (showAlert) alert('Perubahan berhasil diterbitkan ke Online!');
       } catch (err) {
         setSyncFooter('Gagal kirim Cloud (' + err.message + ')', false);
         if (showAlert) alert('Gagal kirim Cloud: ' + err.message);
@@ -536,15 +682,33 @@
 
     function syncAdminButtons() {
       const logged = isAdminLoggedIn();
+      document.getElementById('btnManageProgram').classList.toggle('hidden', !logged);
       document.getElementById('btnManageNews').classList.toggle('hidden', !logged);
       document.getElementById('btnManageGallery').classList.toggle('hidden', !logged);
+      document.getElementById('btnManageDir').classList.toggle('hidden', !logged);
       document.getElementById('navLogoutBtn').classList.toggle('hidden', !logged);
       document.getElementById('headerLogoutBtn').classList.toggle('hidden', !logged);
+    }
+
+    function formatDateIndo(dateStr) {
+      if (!dateStr) return '-';
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
     function renderAll() {
       syncAdminButtons();
       const s = state.school;
+      const nowYear = new Date().getFullYear();
+      const tp = getAcademicYearString();
+
+      document.getElementById('dirYearLabel').textContent = nowYear;
+      document.getElementById('footerYear').textContent = nowYear;
+      document.getElementById('ppdbAcademicYearBadge').textContent = tp;
+      document.getElementById('ppdbCardTitle').textContent = `Formulir PPDB Online TP ${tp}`;
+      document.getElementById('heroPpdbBtn').textContent = `Daftar PPDB ${tp}`;
+
       document.getElementById('navSchoolName').textContent = s.name;
       document.getElementById('navSubName').textContent = s.subName;
       applySmartImage(document.getElementById('navLogo'), 'logo-min5.png', ['assets/logo-min5.png']);
@@ -560,13 +724,13 @@
       document.getElementById('visiText').textContent = s.visi;
       document.getElementById('misiText').textContent = s.misi;
       document.getElementById('ppdbNote').textContent = s.ppdbNote;
-      document.getElementById('ppdbFormLink').href = s.ppdbUrl;
-      const waHref = `https://wa.me/${s.waNumber.replace(/\D/g, '')}`;
+      document.getElementById('ppdbFormLink').href = PPDB_FORM_PERMANENT;
+      const waHref = `https://wa.me/${(s.waNumber || '').replace(/\D/g, '')}`;
       document.getElementById('ppdbWaLink').href = waHref;
       document.getElementById('footerWaLink').href = waHref;
       document.getElementById('contactAddress').textContent = s.address;
       document.getElementById('contactHours').textContent = s.hours;
-      document.getElementById('contactEmail').textContent = s.email;
+      document.getElementById('contactEmail').textContent = s.email || 'web-min5pessel@gmail.com';
 
       document.getElementById('statsGrid').innerHTML = state.stats.map(st => `
         <a href="${st.target || '#beranda'}" class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:-translate-y-0.5 transition block">
@@ -576,28 +740,36 @@
         </a>
       `).join('');
 
-      document.getElementById('programGrid').innerHTML = state.programs.map(pr => `
-        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-          <h3 class="font-bold text-lg text-emerald-950">${escapeHtml(pr.title)}</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(pr.desc)}</p>
-        </div>
+      document.getElementById('programGrid').innerHTML = state.programs.map((pr, idx) => `
+        <button type="button" onclick="openProgramDetail(${idx})" class="text-left p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between space-y-3 group">
+          <div class="space-y-2.5 w-full">
+            ${pr.image ? `<img src="${escapeAttr(pr.image)}" alt="${escapeAttr(pr.title)}" class="w-full h-36 object-cover rounded-xl border border-slate-200">` : ''}
+            <h3 class="font-bold text-lg text-emerald-950 group-hover:text-emerald-700 transition">${escapeHtml(pr.title)}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(pr.desc)}</p>
+          </div>
+          <div class="w-full pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-emerald-700">
+            <span>${pr.coach ? escapeHtml(pr.coach) : 'Lihat Detail'}</span>
+            <span>Selengkapnya →</span>
+          </div>
+        </button>
       `).join('');
 
       document.getElementById('countGuru').textContent = state.teachers.length;
       document.getElementById('countSiswa').textContent = state.students.length;
       renderDirectory();
 
-      document.getElementById('beritaGrid').innerHTML = state.news.map(n => `
-        <article class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4">
-          <div class="space-y-2">
+      document.getElementById('beritaGrid').innerHTML = state.news.map((n, idx) => `
+        <article class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4 hover:shadow-md transition">
+          <div class="space-y-2.5">
+            ${n.image ? `<img src="${escapeAttr(n.image)}" alt="${escapeAttr(n.title)}" class="w-full h-40 object-cover rounded-xl border border-slate-200">` : ''}
             <div class="flex items-center justify-between text-xs">
               <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">${escapeHtml(n.tag)}</span>
-              <span class="text-slate-500">${escapeHtml(n.date)}</span>
+              <span class="text-slate-500">${escapeHtml(formatDateIndo(n.date))}</span>
             </div>
             <h3 class="font-bold text-lg text-slate-900">${escapeHtml(n.title)}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(n.body)}</p>
+            <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(n.body)}</p>
           </div>
-          <button onclick="alert(${JSON.stringify(n.title + '\n\n' + n.body)})" class="text-left text-sm font-bold text-emerald-700 hover:underline">Baca Selengkapnya →</button>
+          <button onclick="openNewsDetail(${idx})" class="text-left text-sm font-bold text-emerald-700 hover:underline">Baca Selengkapnya →</button>
         </article>
       `).join('');
 
@@ -645,6 +817,62 @@
         const thumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : g.url;
         applySmartImage(imgEl, thumb, ['guru-hero.jpg', 'assets/guru-hero.jpg']);
       });
+    }
+
+    // DETAIL PROGRAM MODAL
+    function openProgramDetail(idx) {
+      const pr = state.programs[idx];
+      if (!pr) return;
+      activeProgramIdx = idx;
+      document.getElementById('pdTitle').textContent = pr.title;
+      document.getElementById('pdDate').textContent = formatDateIndo(pr.activityDate);
+      document.getElementById('pdCoach').textContent = pr.coach || '-';
+      document.getElementById('pdStaff').textContent = pr.staff || '-';
+      document.getElementById('pdDesc').textContent = pr.desc || '-';
+      const imgWrap = document.getElementById('pdImageWrap');
+      if (pr.image) {
+        document.getElementById('pdImage').src = pr.image;
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+      document.getElementById('pdEditBtn').classList.toggle('hidden', !isAdminLoggedIn());
+      document.getElementById('programDetailModal').classList.remove('hidden');
+    }
+    function closeProgramDetail() { document.getElementById('programDetailModal').classList.add('hidden'); }
+    function editProgramFromModal() {
+      closeProgramDetail();
+      currentAdminTab = 'program';
+      editingContext = { arrKey: 'programs', idx: activeProgramIdx };
+      openAdminModal();
+    }
+
+    // DETAIL BERITA MODAL
+    function openNewsDetail(idx) {
+      const n = state.news[idx];
+      if (!n) return;
+      activeNewsIdx = idx;
+      document.getElementById('ndTag').textContent = n.tag || 'Pengumuman';
+      document.getElementById('ndDate').textContent = formatDateIndo(n.date);
+      document.getElementById('ndTitle').textContent = n.title;
+      document.getElementById('ndAuthor').textContent = n.author ? `Dipublikasikan oleh: ${n.author}` : '';
+      document.getElementById('ndBody').textContent = n.body || '';
+      const imgWrap = document.getElementById('ndImageWrap');
+      if (n.image) {
+        document.getElementById('ndImage').src = n.image;
+        imgWrap.classList.remove('hidden');
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+      document.getElementById('ndEditBtn').classList.toggle('hidden', !isAdminLoggedIn());
+      document.getElementById('newsDetailModal').classList.remove('hidden');
+    }
+    function closeNewsDetail() { document.getElementById('newsDetailModal').classList.add('hidden'); }
+    function editNewsFromModal() {
+      closeNewsDetail();
+      currentAdminTab = 'berita';
+      editingContext = { arrKey: 'news', idx: activeNewsIdx };
+      openAdminModal();
     }
 
     function switchDirTab(tab) {
@@ -730,12 +958,12 @@
     }
 
     const ADMIN_SECTIONS = [
+      ['program', () => `Program (${state.programs.length})`],
+      ['berita', () => `Berita (${state.news.length})`],
       ['galeri', () => `Galeri (${state.gallery.length})`],
-      ['berita', () => `Pengumuman & Berita (${state.news.length})`],
       ['guru', () => `Guru (${state.teachers.length})`],
       ['siswa', () => `Siswa (${state.students.length})`],
       ['profil', () => 'Profil & Kepsek'],
-      ['program', () => 'Program'],
       ['stats', () => 'Statistik'],
       ['ppdb', () => 'PPDB & Kontak'],
       ['sinkron', () => 'Sinkron Online'],
@@ -776,20 +1004,20 @@
         const c = state.cloud || {};
         box.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-            <h4 class="font-bold text-slate-900">Sinkronisasi Online (Agar Perubahan Admin Langsung Tampil di HP Pengunjung)</h4>
-            <p class="text-xs text-slate-600">Gunakan URL JSONBin.io (<code>https://api.jsonbin.io/v3/b/ID_BIN</code>) atau Google Apps Script Web App agar semua perangkat membaca data yang sama.</p>
+            <h4 class="font-bold text-slate-900">Sinkronisasi Online Real-Time (Admin → Pengunjung HP/Laptop)</h4>
+            <p class="text-xs text-slate-600">Tempel Web App URL (<code>.../exec</code>) dari Google Apps Script akun <b>web-min5pessel@gmail.com</b> beserta <b>ADMIN_TOKEN</b> yang sama dengan di file <code>Code.gs</code>.</p>
             <div class="grid md:grid-cols-2 gap-4">
               <label class="text-xs font-bold">Provider
                 <select id="fCloudProvider" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal bg-white">
+                  <option value="apps_script" ${c.provider==='apps_script'?'selected':''}>Google Apps Script Web App (Direkomendasikan)</option>
                   <option value="jsonbin" ${c.provider==='jsonbin'?'selected':''}>JSONBin.io (PUT/GET)</option>
-                  <option value="apps_script" ${c.provider==='apps_script'?'selected':''}>Google Apps Script Web App (POST/GET)</option>
                 </select>
               </label>
-              <label class="text-xs font-bold">API Key / X-Master-Key (jika JSONBin)
-                <input id="fCloudKey" value="${escapeAttr(c.apiKey||'')}" placeholder="$2a$10$..." class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal">
+              <label class="text-xs font-bold">ADMIN_TOKEN (Apps Script) / X-Master-Key (JSONBin)
+                <input id="fCloudKey" value="${escapeAttr(c.apiKey||'')}" placeholder="MIN5_PESSEL_2026_TOKEN" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal">
               </label>
-              <label class="text-xs font-bold md:col-span-2">Endpoint URL
-                <input id="fCloudUrl" value="${escapeAttr(c.endpointUrl||'')}" placeholder="https://api.jsonbin.io/v3/b/..." class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal">
+              <label class="text-xs font-bold md:col-span-2">Endpoint URL (/exec atau JSONBin)
+                <input id="fCloudUrl" value="${escapeAttr(c.endpointUrl||'')}" placeholder="https://script.google.com/macros/s/.../exec" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal">
               </label>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -819,20 +1047,25 @@
           </div>`;
         return;
       }
+
       if (currentAdminTab === 'ppdb') {
         box.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
             <h4 class="font-bold text-slate-900">Pengaturan PPDB &amp; Kontak</h4>
             <div class="grid md:grid-cols-2 gap-4">
-              <label class="text-xs font-bold">Link PPDB<input id="fPpdbUrl" value="${escapeAttr(s.ppdbUrl)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
+              <label class="text-xs font-bold md:col-span-2">Link Google Forms PPDB (Permanen)
+                <input value="${escapeAttr(PPDB_FORM_PERMANENT)}" readonly class="mt-1 w-full px-3 py-2.5 rounded-xl border bg-slate-100 text-sm font-normal text-slate-600">
+              </label>
               <label class="text-xs font-bold">WhatsApp (628...)<input id="fWa" value="${escapeAttr(s.waNumber)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
-              <label class="text-xs font-bold">Alamat<input id="fAddr" value="${escapeAttr(s.address)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
-              <label class="text-xs font-bold">Email<input id="fEmail" value="${escapeAttr(s.email)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
+              <label class="text-xs font-bold">Email Resmi<input id="fEmail" value="${escapeAttr(s.email)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
+              <label class="text-xs font-bold md:col-span-2">Alamat<input id="fAddr" value="${escapeAttr(s.address)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
+              <label class="text-xs font-bold md:col-span-2">Catatan PPDB<input id="fPpdbNote" value="${escapeAttr(s.ppdbNote)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
             </div>
             <button onclick="savePpdbAdmin()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">Simpan PPDB &amp; Kontak</button>
           </div>`;
         return;
       }
+
       if (currentAdminTab === 'keamanan') {
         box.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 max-w-md">
@@ -857,7 +1090,7 @@
             <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div class="text-sm">
                 <span class="font-bold text-slate-900">${escapeHtml(item.name || item.title || item.label || item.caption || (item.rombel + ' — NIS ' + maskLastThree(item.nis)))}</span>
-                <span class="text-xs text-slate-500 ml-2">${escapeHtml(item.nip ? 'NIP: ' + maskLastThree(item.nip) : item.nisn ? 'NISN: ' + maskLastThree(item.nisn) : item.date || item.value || '')}</span>
+                <span class="text-xs text-slate-500 ml-2">${escapeHtml(item.coach ? 'Pembina: ' + item.coach : item.nip ? 'NIP: ' + maskLastThree(item.nip) : item.nisn ? 'NISN: ' + maskLastThree(item.nisn) : item.date || item.value || '')}</span>
               </div>
               <div class="flex gap-2">
                 <button onclick="editingContext={arrKey:'${arrKey}',idx:${idx}};renderAdminContent();" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">Edit</button>
@@ -875,7 +1108,55 @@
       const item = isNew ? {} : state[arrKey][editingContext.idx];
 
       let fieldsHtml = '';
-      if (arrKey === 'gallery') {
+      if (arrKey === 'programs') {
+        fieldsHtml = `
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="text-xs font-bold uppercase text-slate-600">Nama Program Kegiatan
+              <input id="fmTitle" value="${escapeAttr(item.title||'')}" placeholder="Contoh: Tahfidz & Ibadah" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">
+            </label>
+            <label class="text-xs font-bold uppercase text-slate-600">Tanggal / Bulan / Tahun Kegiatan
+              <input id="fmActDate" type="date" value="${escapeAttr(item.activityDate||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">
+            </label>
+            <label class="text-xs font-bold uppercase text-slate-600">Nama Pembina Utama
+              <input id="fmCoach" value="${escapeAttr(item.coach||'')}" placeholder="Contoh: Erna Yulita, S.Ag" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">
+            </label>
+            <label class="text-xs font-bold uppercase text-slate-600">Staf / Guru Pendamping
+              <input id="fmStaff" value="${escapeAttr(item.staff||'')}" placeholder="Pisahkan dengan koma..." class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">
+            </label>
+            <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Deskripsi &amp; Detail Kegiatan
+              <textarea id="fmDesc" rows="3" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(item.desc||'')}</textarea>
+            </label>
+          </div>
+          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-2.5">
+            <div class="text-xs font-bold text-slate-700">Upload Gambar / Foto Kegiatan (Opsional)</div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                Pilih Foto <input type="file" accept="image/*" onchange="handleGenericImageUpload(event, 'fmProgImg')" class="hidden">
+              </label>
+              <input id="fmProgImg" value="${escapeAttr(item.image||'')}" placeholder="Atau tempel URL gambar..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            </div>
+            ${item.image ? `<img src="${escapeAttr(item.image)}" class="max-h-36 rounded-xl border border-slate-200 object-cover">` : ''}
+          </div>`;
+      } else if (arrKey === 'news') {
+        fieldsHtml = `
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="text-xs font-bold uppercase text-slate-600">Kategori<input id="fmTag" value="${escapeAttr(item.tag||'Pengumuman')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
+            <label class="text-xs font-bold uppercase text-slate-600">Tanggal Publikasi<input id="fmDate" type="date" value="${escapeAttr(item.date||'2026-12-29')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
+            <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Judul Berita / Pengumuman<input id="fmTitle" value="${escapeAttr(item.title||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
+            <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Penulis / Bagian (Opsional)<input id="fmAuthor" value="${escapeAttr(item.author||'Tata Usaha MIN 5')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
+            <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Isi Pengumuman<textarea id="fmBody" rows="4" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(item.body||'')}</textarea></label>
+          </div>
+          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-2.5">
+            <div class="text-xs font-bold text-slate-700">Upload Gambar Sampul Berita (Opsional)</div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+                Pilih Foto <input type="file" accept="image/*" onchange="handleGenericImageUpload(event, 'fmNewsImg')" class="hidden">
+              </label>
+              <input id="fmNewsImg" value="${escapeAttr(item.image||'')}" placeholder="Atau tempel URL gambar..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            </div>
+            ${item.image ? `<img src="${escapeAttr(item.image)}" class="max-h-36 rounded-xl border border-slate-200 object-cover">` : ''}
+          </div>`;
+      } else if (arrKey === 'gallery') {
         const curType = item.mediaType || 'Foto Kegiatan';
         fieldsHtml = `
           <div class="grid md:grid-cols-2 gap-4">
@@ -900,14 +1181,6 @@
             </div>
             <div id="fmPreviewBox" class="pt-2"></div>
           </div>`;
-      } else if (arrKey === 'news') {
-        fieldsHtml = `
-          <div class="grid md:grid-cols-2 gap-4">
-            <label class="text-xs font-bold uppercase text-slate-600">Kategori<input id="fmTag" value="${escapeAttr(item.tag||'Pengumuman')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
-            <label class="text-xs font-bold uppercase text-slate-600">Tanggal / Bulan<input id="fmDate" value="${escapeAttr(item.date||'Desember 2026')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
-            <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Judul Berita<input id="fmTitle" value="${escapeAttr(item.title||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
-            <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Isi Pengumuman<textarea id="fmBody" rows="4" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(item.body||'')}</textarea></label>
-          </div>`;
       } else if (arrKey === 'teachers') {
         fieldsHtml = `
           <div class="grid md:grid-cols-2 gap-4">
@@ -926,12 +1199,6 @@
             <label class="text-xs font-bold uppercase text-slate-600">No Urut<input id="fmNo" value="${escapeAttr(item.no||'1')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600">NIS<input id="fmNis" value="${escapeAttr(item.nis||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600">NISN<input id="fmNisn" value="${escapeAttr(item.nisn||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
-          </div>`;
-      } else if (arrKey === 'programs') {
-        fieldsHtml = `
-          <div class="space-y-4">
-            <label class="text-xs font-bold uppercase text-slate-600 block">Nama Program<input id="fmTitle" value="${escapeAttr(item.title||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
-            <label class="text-xs font-bold uppercase text-slate-600 block">Deskripsi<textarea id="fmDesc" rows="3" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(item.desc||'')}</textarea></label>
           </div>`;
       } else {
         fieldsHtml = `
@@ -954,6 +1221,15 @@
           </div>
         </div>`;
       if (arrKey === 'gallery') updateGalleryFormMode();
+    }
+
+    function handleGenericImageUpload(ev, targetInputId) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      compressImageFile(file, dataUrl => {
+        const el = document.getElementById(targetInputId);
+        if (el) el.value = dataUrl;
+      });
     }
 
     function updateGalleryFormMode() {
@@ -1014,17 +1290,27 @@
     function submitItemForm(arrKey, idx) {
       const prev = idx >= 0 ? state[arrKey][idx] : { id: 'id_' + Date.now() };
       let next = { ...prev };
-      if (arrKey === 'gallery') {
-        next.mediaType = fmMediaType.value; next.caption = fmCaption.value.trim() || 'Dokumentasi Madrasah'; next.url = fmUrl.value.trim() || 'guru-hero.jpg';
+      if (arrKey === 'programs') {
+        next.title = fmTitle.value.trim() || 'Program Baru';
+        next.activityDate = fmActDate.value.trim();
+        next.coach = fmCoach.value.trim();
+        next.staff = fmStaff.value.trim();
+        next.desc = fmDesc.value.trim();
+        next.image = fmProgImg.value.trim();
       } else if (arrKey === 'news') {
-        next.tag = fmTag.value.trim() || 'Pengumuman'; next.date = fmDate.value.trim() || 'Desember 2026'; next.title = fmTitle.value.trim() || 'Berita Madrasah'; next.body = fmBody.value.trim() || '';
+        next.tag = fmTag.value.trim() || 'Pengumuman';
+        next.date = fmDate.value.trim() || new Date().toISOString().slice(0, 10);
+        next.title = fmTitle.value.trim() || 'Berita Madrasah';
+        next.author = fmAuthor.value.trim();
+        next.body = fmBody.value.trim();
+        next.image = fmNewsImg.value.trim();
+      } else if (arrKey === 'gallery') {
+        next.mediaType = fmMediaType.value; next.caption = fmCaption.value.trim() || 'Dokumentasi Madrasah'; next.url = fmUrl.value.trim() || 'guru-hero.jpg';
       } else if (arrKey === 'teachers') {
         next.name = fmName.value.trim() || 'Guru Baru'; next.status = fmStatus.value.trim() || 'PNS'; next.rank = fmRank.value.trim() || 'III.A';
         next.nip = fmNip.value.trim(); next.nuptk = fmNuptk.value.trim(); next.nrg = fmNrg.value.trim(); next.npk = fmNpk.value.trim();
       } else if (arrKey === 'students') {
         next.rombel = fmRombel.value.trim() || 'Kelas 1AX'; next.no = fmNo.value.trim() || '1'; next.nis = fmNis.value.trim(); next.nisn = fmNisn.value.trim(); next.status = 'Aktif';
-      } else if (arrKey === 'programs') {
-        next.title = fmTitle.value.trim() || 'Program Baru'; next.desc = fmDesc.value.trim() || '';
       } else {
         next.value = fmValue.value.trim() || '0'; next.label = fmLabel.value.trim() || 'Indikator';
       }
@@ -1039,7 +1325,14 @@
       state.school.sambutanParagraphs = fSambutan.value.split('\n').map(x => x.trim()).filter(Boolean);
       state.school.visi = fVisi.value; state.school.misi = fMisi.value; saveState(true); alert('Profil tersimpan.');
     }
-    function savePpdbAdmin() { state.school.ppdbUrl = fPpdbUrl.value; state.school.waNumber = fWa.value; state.school.address = fAddr.value; state.school.email = fEmail.value; saveState(true); alert('PPDB & Kontak tersimpan.'); }
+    function savePpdbAdmin() {
+      state.school.ppdbUrl = PPDB_FORM_PERMANENT;
+      state.school.waNumber = fWa.value;
+      state.school.address = fAddr.value;
+      state.school.email = fEmail.value;
+      state.school.ppdbNote = fPpdbNote.value;
+      saveState(true); alert('PPDB & Kontak tersimpan.');
+    }
     function saveCloudConfig() {
       state.cloud = {
         provider: fCloudProvider.value,
@@ -1056,117 +1349,17 @@
     function escapeHtml(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
     function escapeAttr(str) { return escapeHtml(str); }
 
+    // AUTO-PULL REAL-TIME: saat halaman aktif kembali & interval 45 detik
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) pullCloudState(false);
+    });
+    setInterval(() => {
+      if (!document.hidden && !isAdminLoggedIn()) pullCloudState(false);
+    }, 45000);
+
     switchDirTab('guru');
     renderAll();
     pullCloudState(false);
   </script>
-<!-- Modal Berita (Tambah / Edit) -->
-<div id="modalBerita" class="min5-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalBeritaTitle">
-  <div class="min5-modal-card">
-    <div class="min5-modal-header">
-      <h3 id="modalBeritaTitle">Tambah Berita</h3>
-      <button type="button" class="min5-close" data-close-modal="modalBerita">&times;</button>
-    </div>
-    <form id="formBerita" class="min5-form">
-      <input type="hidden" id="beritaRowIndex" value="">
-      <label>Judul Berita *
-        <input type="text" id="beritaJudul" required maxlength="150" placeholder="Contoh: Pelaksanaan Upacara Hari Amal Bhakti">
-      </label>
-      <div class="min5-grid-2">
-        <label>Tanggal *
-          <input type="date" id="beritaTanggal" required>
-        </label>
-        <label>Kategori
-          <select id="beritaKategori">
-            <option value="Pengumuman">Pengumuman</option>
-            <option value="Kegiatan">Kegiatan</option>
-            <option value="Prestasi">Prestasi</option>
-            <option value="PPDB">PPDB</option>
-          </select>
-        </label>
-      </div>
-      <label>URL Gambar Sampul (Opsional)
-        <input type="url" id="beritaGambar" placeholder="https://...">
-      </label>
-      <label>Ringkasan / Isi Berita *
-        <textarea id="beritaIsi" rows="4" required placeholder="Tulis isi berita secara singkat dan jelas..."></textarea>
-      </label>
-      <div class="min5-modal-actions">
-        <button type="button" class="btn-secondary" data-close-modal="modalBerita">Batal</button>
-        <button type="submit" class="btn-primary" id="btnSaveBerita">Simpan Berita</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Modal Galeri (Tambah / Edit) -->
-<div id="modalGaleri" class="min5-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalGaleriTitle">
-  <div class="min5-modal-card">
-    <div class="min5-modal-header">
-      <h3 id="modalGaleriTitle">Tambah Media Galeri</h3>
-      <button type="button" class="min5-close" data-close-modal="modalGaleri">&times;</button>
-    </div>
-    <form id="formGaleri" class="min5-form">
-      <input type="hidden" id="galeriRowIndex" value="">
-      <label>Judul Media *
-        <input type="text" id="galeriJudul" required maxlength="120" placeholder="Contoh: Kegiatan Pramuka Gudep 02.077 - 02.078">
-      </label>
-      <div class="min5-grid-2">
-        <label>Jenis Media *
-          <select id="galeriTipe" required>
-            <option value="foto">Foto Kegiatan</option>
-            <option value="youtube">Upload URL YouTube</option>
-            <option value="short">Video Pendek</option>
-            <option value="instagram">URL Instagram</option>
-          </select>
-        </label>
-        <label>Tanggal *
-          <input type="date" id="galeriTanggal" required>
-        </label>
-      </div>
-      <label id="galeriUrlLabel">URL Media *
-        <input type="url" id="galeriUrl" required placeholder="Tempel URL foto / YouTube / Instagram">
-        <small id="galeriHint" class="min5-hint">Untuk YouTube, thumbnail akan dibuat otomatis dari link.</small>
-      </label>
-      <label>Keterangan Singkat
-        <textarea id="galeriKet" rows="2" placeholder="Opsional..."></textarea>
-      </label>
-      <div class="min5-modal-actions">
-        <button type="button" class="btn-secondary" data-close-modal="modalGaleri">Batal</button>
-        <button type="submit" class="btn-primary" id="btnSaveGaleri">Simpan Media</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- CSS Minimal Modal (bisa dimasukkan ke assets/css/main.css) -->
-<style>
-  .hidden { display: none !important; }
-  .min5-modal {
-    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-    display: flex; align-items: center; justify-content: center;
-    padding: 1rem; z-index: 9999;
-  }
-  .min5-modal-card {
-    background: #fff; width: 100%; max-width: 520px; border-radius: 12px;
-    padding: 1.25rem; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  }
-  .min5-modal-header {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem;
-  }
-  .min5-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b; }
-  .min5-form { display: flex; flex-direction: column; gap: 0.75rem; }
-  .min5-form label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; font-weight: 600; color: #1e293b; }
-  .min5-form input, .min5-form select, .min5-form textarea {
-    padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-weight: 400;
-  }
-  .min5-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .min5-hint { font-size: 0.75rem; font-weight: 400; color: #64748b; }
-  .min5-modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
-  .btn-primary { background: #047857; color: #fff; border: none; padding: 0.55rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
-  .btn-secondary { background: #e2e8f0; color: #1e293b; border: none; padding: 0.55rem 1rem; border-radius: 8px; cursor: pointer; }
-  @media (max-width: 520px) { .min5-grid-2 { grid-template-columns: 1fr; } }
-</style>
 </body>
 </html>
