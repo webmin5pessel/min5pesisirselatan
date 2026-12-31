@@ -7,12 +7,14 @@
   <title>MIN 5 Pesisir Selatan — Portal Resmi Madrasah</title>
   <link rel="icon" href="logo-min5.png" type="image/png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-    .hero-grad { background: linear-gradient(125deg, #0b5d43 0%, #0f766e 55%, #0c4a6e 100%); }
-    .wave-divider { background: linear-gradient(90deg, #0b5d43 0%, #0f766e 52%, #0284c7 100%); }
+    .hero-grad { background: linear-gradient(125deg, #0d9488 0%, #0f766e 50%, #0369a1 100%); }
+    .wave-divider { background: linear-gradient(90deg, #14b8a6 0%, #0f766e 50%, #0284c7 100%); }
     @media print { .no-print { display: none !important; } body { background: #fff !important; } }
   </style>
 </head>
@@ -22,7 +24,7 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <a href="#beranda" class="flex items-center gap-3 shrink-0">
-        <img id="navLogo" alt="Logo MIN 5" class="w-11 h-11 rounded-full object-cover border border-emerald-200 bg-emerald-50">
+        <img id="navLogo" alt="Logo MIN 5" class="w-11 h-11 rounded-full object-cover border border-teal-200 bg-teal-50">
         <div>
           <div id="navSchoolName" class="font-extrabold text-slate-900 text-base leading-tight">MIN 5 Pesisir Selatan</div>
           <div id="navSubName" class="text-xs text-slate-500">Kementerian Agama Kab. Pesisir Selatan</div>
@@ -30,17 +32,17 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-1.5 text-sm font-semibold">
-        <a href="#beranda" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">Beranda</a>
-        <a href="#profil" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">Profil</a>
-        <a href="#program" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">Program</a>
-        <a href="#direktori" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">Data Guru &amp; Siswa</a>
-        <a href="#berita" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">Berita</a>
-        <a href="#galeri" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">Galeri</a>
-        <a href="#kontak" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 transition">Kontak</a>
+        <a href="#beranda" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition">Beranda</a>
+        <a href="#profil" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition">Profil</a>
+        <a href="#program" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition">Program</a>
+        <a href="#direktori" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition">Data Guru &amp; Siswa</a>
+        <a href="#berita" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition">Berita</a>
+        <a href="#galeri" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition">Galeri</a>
+        <a href="#kontak" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-teal-50 hover:text-teal-800 transition">Kontak</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="#ppdb" class="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">Info PPDB</a>
+        <a href="#ppdb" class="px-3.5 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">Info PPDB</a>
         <button id="adminBtn" onclick="openAdminModal()" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-950 text-sm font-bold transition">Panel Admin</button>
         <button id="navLogoutBtn" onclick="logoutAdmin()" class="hidden px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">Logout</button>
       </div>
@@ -57,11 +59,11 @@
         <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
           Mencetak Generasi Islami, Cerdas, dan Berakhlak Mulia di Lingkungan Pesisir yang Nyaman
         </h1>
-        <p id="heroDesc" class="text-emerald-50/95 text-base sm:text-lg max-w-2xl leading-relaxed">
+        <p id="heroDesc" class="text-teal-50/95 text-base sm:text-lg max-w-2xl leading-relaxed">
           Selamat datang di portal resmi MIN 5 Pesisir Selatan. Kami menghadirkan lingkungan belajar yang sejuk, asri, aman, dan ramah anak di Kecamatan Bayang untuk mendukung tumbuh kembang prestasi serta karakter siswa.
         </p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#direktori" class="px-5 py-3 rounded-xl bg-white text-emerald-900 font-bold text-sm hover:bg-emerald-50 transition">Lihat Direktori GTK &amp; Siswa</a>
+          <a href="#direktori" class="px-5 py-3 rounded-xl bg-white text-teal-900 font-bold text-sm hover:bg-teal-50 transition">Lihat Direktori GTK &amp; Siswa</a>
           <a id="heroPpdbBtn" href="#ppdb" class="px-5 py-3 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition">Daftar PPDB</a>
         </div>
       </div>
@@ -84,23 +86,23 @@
   <section id="profil" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-4 space-y-3">
-        <div class="rounded-2xl overflow-hidden bg-emerald-50 border border-emerald-200 aspect-[3/4]">
+        <div class="rounded-2xl overflow-hidden bg-teal-50 border border-teal-200 aspect-[3/4]">
           <img id="kepsekPhoto" alt="Foto Kepala Madrasah" class="w-full h-full object-cover object-top">
         </div>
-        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-sm">
+        <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 text-sm">
           <div id="kepsekName" class="font-bold text-slate-900">Irhamur Kudra, S.Ag</div>
           <div class="text-xs text-slate-600">Kepala Madrasah • NIP <span id="kepsekNipMasked"></span></div>
         </div>
       </div>
 
       <div class="lg:col-span-8 space-y-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">Sambutan Kepala Madrasah</span>
+        <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">Sambutan Kepala Madrasah</span>
         <h2 id="sambutanTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Bersama Membangun Madrasah yang Nyaman, Ramah Anak, dan Berprestasi</h2>
         <p class="italic text-slate-600 font-medium">"Assalamu'alaikum Warahmatullahi Wabarakatuh."</p>
         <div id="sambutanBody" class="space-y-3 text-slate-600 leading-relaxed"></div>
         <div class="grid sm:grid-cols-2 gap-4 pt-2">
-          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
-            <h3 class="font-bold text-emerald-900 mb-1.5">Visi Madrasah</h3>
+          <div class="p-5 rounded-2xl bg-teal-50/70 border border-teal-200">
+            <h3 class="font-bold text-teal-900 mb-1.5">Visi Madrasah</h3>
             <p id="visiText" class="text-sm text-slate-700"></p>
           </div>
           <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200">
@@ -117,11 +119,11 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
         <div class="max-w-2xl">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Ekstrakurikuler &amp; Pembinaan</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Ekstrakurikuler &amp; Pembinaan</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Pembinaan Karakter &amp; Pengembangan Bakat Siswa</h2>
           <p class="text-slate-600 mt-2">Klik salah satu kartu program di bawah untuk melihat detail kegiatan, jadwal, pembina, dan dokumentasi foto.</p>
         </div>
-        <button id="btnManageProgram" onclick="openAdminTab('program', 'add')" class="hidden no-print px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">+ Tambah Program</button>
+        <button id="btnManageProgram" onclick="openAdminTab('program', 'add')" class="hidden no-print px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">+ Tambah Program</button>
       </div>
       <div id="programGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </div>
@@ -131,13 +133,13 @@
   <section id="direktori" class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
       <div>
-        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Dashboard Data Madrasah • Tahun <span id="dirYearLabel">2026</span></div>
+        <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Dashboard Data Madrasah • Tahun <span id="dirYearLabel">2026</span></div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Direktori Guru, Pegawai &amp; Peserta Didik</h2>
-        <p class="text-sm text-slate-600 mt-1">Nomor identitas sensitif disamarkan (<code class="text-emerald-700 font-semibold">xxx</code> di akhir) untuk perlindungan privasi publik.</p>
+        <p class="text-sm text-slate-600 mt-1">Nomor identitas sensitif disamarkan (<code class="text-teal-700 font-semibold">xxx</code> di akhir) untuk perlindungan privasi publik.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button id="tabGuru" onclick="switchDirTab('guru')" class="px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold transition">Data Guru &amp; Pegawai (<span id="countGuru">0</span>)</button>
-        <button id="tabSiswa" onclick="switchDirTab('siswa')" class="px-4 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-sm font-bold transition">Data Peserta Didik (<span id="countSiswa">0</span>)</button>
+        <button id="tabGuru" onclick="switchDirTab('guru')" class="px-4 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold transition">Data Guru &amp; Pegawai (<span id="countGuru">0</span>)</button>
+        <button id="tabSiswa" onclick="switchDirTab('siswa')" class="px-4 py-2.5 rounded-xl bg-white border border-teal-300 text-teal-800 text-sm font-bold transition">Data Peserta Didik (<span id="countSiswa">0</span>)</button>
         <button id="btnManageDir" onclick="openAdminTab(currentDirTab === 'guru' ? 'guru' : 'siswa')" class="hidden no-print px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-sm font-bold transition">Kelola Data</button>
       </div>
     </div>
@@ -145,17 +147,17 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
       <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
         <div class="flex items-center gap-2 w-full sm:w-auto">
-          <input id="dirSearch" name="min5_dir_search_off" autocomplete="off" oninput="renderDirectory()" type="text" placeholder="Cari NIS, NISN, nama, NIP, atau rombel..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input id="dirSearch" name="min5_dir_search_off" autocomplete="off" oninput="renderDirectory()" type="text" placeholder="Cari NIS, NISN, nama, NIP, atau rombel..." class="w-full sm:w-80 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
           <button type="button" onclick="dirSearch.value='';renderDirectory();" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50 shrink-0">Reset</button>
         </div>
         <div class="flex items-center gap-2">
           <select id="dirFilter" onchange="renderDirectory()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white"></select>
-          <span id="dirCountBadge" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold whitespace-nowrap"></span>
+          <span id="dirCountBadge" class="px-3 py-2 rounded-xl bg-teal-50 text-teal-800 text-xs font-bold whitespace-nowrap"></span>
         </div>
       </div>
       <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
         <table class="w-full text-left text-sm">
-          <thead id="dirThead" class="sticky top-0 z-10 bg-emerald-800 text-white text-xs uppercase tracking-wider"></thead>
+          <thead id="dirThead" class="sticky top-0 z-10 bg-teal-800 text-white text-xs uppercase tracking-wider"></thead>
           <tbody id="dirTbody" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
@@ -167,10 +169,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Informasi Madrasah</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Informasi Madrasah</div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Pengumuman &amp; Berita Terbaru</h2>
         </div>
-        <button id="btnManageNews" onclick="openAdminTab('berita', 'add')" class="hidden no-print px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">+ Kelola / Tambah Berita</button>
+        <button id="btnManageNews" onclick="openAdminTab('berita', 'add')" class="hidden no-print px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">+ Kelola / Tambah Berita</button>
       </div>
       <div id="beritaGrid" class="grid md:grid-cols-3 gap-6"></div>
     </div>
@@ -184,19 +186,19 @@
           <span>PPDB Tahun Pelajaran <span id="ppdbAcademicYearBadge">2026/2027</span></span>
         </div>
         <h2 id="ppdbHeading" class="text-3xl sm:text-4xl font-extrabold">Bergabunglah Bersama Keluarga Besar MIN 5 Pesisir Selatan</h2>
-        <p class="text-emerald-50/90">Pendaftaran Peserta Didik Baru (PPDB) dapat dilakukan secara daring maupun langsung ke Tata Usaha pada jam kerja.</p>
+        <p class="text-teal-50/90">Pendaftaran Peserta Didik Baru (PPDB) dapat dilakukan secara daring maupun langsung ke Tata Usaha pada jam kerja.</p>
         <div class="grid sm:grid-cols-2 gap-3.5 text-sm">
-          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>1. Isi Formulir Online</b><br><span class="text-emerald-100">Lengkapi biodata calon siswa melalui tautan resmi Google Forms.</span></div>
-          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>2. Siapkan Berkas</b><br><span class="text-emerald-100">FC KK, Akta Kelahiran, KTP Orang Tua/Wali, dan KIP/PKH/PIP jika ada.</span></div>
-          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>3. Verifikasi ke Madrasah</b><br><span class="text-emerald-100">Serahkan berkas fisik ke panitia di Jl. Raya Pasar Baru.</span></div>
-          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>4. Daftar Ulang</b><br><span class="text-emerald-100">Pengumuman penerimaan dan penempatan kelas.</span></div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>1. Isi Formulir Online</b><br><span class="text-teal-100">Lengkapi biodata calon siswa melalui tautan resmi Google Forms.</span></div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>2. Siapkan Berkas</b><br><span class="text-teal-100">FC KK, Akta Kelahiran, KTP Orang Tua/Wali, dan KIP/PKH/PIP jika ada.</span></div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>3. Verifikasi ke Madrasah</b><br><span class="text-teal-100">Serahkan berkas fisik ke panitia di Jl. Raya Pasar Baru.</span></div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/20"><b>4. Daftar Ulang</b><br><span class="text-teal-100">Pengumuman penerimaan dan penempatan kelas.</span></div>
         </div>
       </div>
       <div class="lg:col-span-5 bg-white text-slate-800 rounded-3xl p-7 shadow-xl space-y-4">
         <h3 id="ppdbCardTitle" class="text-xl font-extrabold text-slate-900">Formulir PPDB Online TP 2026/2027</h3>
         <p id="ppdbNote" class="text-sm text-slate-600">Gratis tanpa dipungut biaya pendaftaran. Link otomatis mengikuti tahun pendaftaran berjalan.</p>
-        <a id="ppdbFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSe1c0xfzoU2alpzcVnBIVQE5ZClqQdlzJG0DTBcw36h7Agm_g/viewform" target="_blank" rel="noopener" class="block w-full text-center py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition">Daftar Sekarang (Google Forms)</a>
-        <a id="ppdbWaLink" href="https://wa.me/6281200000000" target="_blank" rel="noopener" class="block w-full text-center py-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 transition">Tanya Panitia via WhatsApp</a>
+        <a id="ppdbFormLink" href="https://docs.google.com/forms/d/e/1FAIpQLSe1c0xfzoU2alpzcVnBIVQE5ZClqQdlzJG0DTBcw36h7Agm_g/viewform" target="_blank" rel="noopener" class="block w-full text-center py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">Daftar Sekarang (Google Forms)</a>
+        <a id="ppdbWaLink" href="https://wa.me/6281200000000" target="_blank" rel="noopener" class="block w-full text-center py-3.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 font-bold text-sm border border-teal-200 transition">Tanya Panitia via WhatsApp</a>
       </div>
     </div>
   </section>
@@ -206,7 +208,7 @@
     <div class="text-center max-w-2xl mx-auto mb-8">
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Galeri Kegiatan &amp; Lingkungan Madrasah</h2>
       <p class="text-slate-600 mt-2">Dokumentasi kegiatan belajar, kepramukaan, dan kebersamaan warga madrasah.</p>
-      <button id="btnManageGallery" onclick="openAdminTab('galeri', 'add')" class="hidden no-print mt-4 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold transition">+ Tambah Foto / Video Baru</button>
+      <button id="btnManageGallery" onclick="openAdminTab('galeri', 'add')" class="hidden no-print mt-4 px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">+ Tambah Foto / Video Baru</button>
     </div>
     <div id="galeriGrid" class="grid md:grid-cols-3 gap-6"></div>
   </section>
@@ -216,23 +218,23 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
       <div class="lg:col-span-5 space-y-3">
         <div class="text-xl font-extrabold text-white">MIN 5 Pesisir Selatan</div>
-        <div class="text-sm text-emerald-400 font-medium">Madrasah Ramah Anak • Lingkungan Pesisir Nyaman</div>
+        <div class="text-sm text-teal-400 font-medium">Madrasah Ramah Anak • Lingkungan Pesisir Nyaman</div>
         <p id="contactAddress" class="text-sm text-slate-400">Jl. Raya Pasar Baru, Kecamatan Bayang, Kabupaten Pesisir Selatan, Sumatera Barat</p>
         <p id="contactHours" class="text-sm text-slate-400">Senin – Sabtu: 07.30 – 13.30 WIB</p>
         <p id="contactEmail" class="text-sm text-slate-400">web-min5pessel@gmail.com</p>
-        <a id="footerWaLink" href="https://wa.me/6281200000000" target="_blank" rel="noopener" class="inline-block mt-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition">WhatsApp Tata Usaha</a>
+        <a id="footerWaLink" href="https://wa.me/6281200000000" target="_blank" rel="noopener" class="inline-block mt-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-bold transition">WhatsApp Tata Usaha</a>
       </div>
       <div class="lg:col-span-3 space-y-2 text-sm">
-        <div class="font-bold text-emerald-400 uppercase tracking-wider text-xs mb-2">Tautan Cepat</div>
-        <div><a href="#beranda" class="text-slate-300 hover:text-emerald-400">Beranda</a></div>
-        <div><a href="#profil" class="text-slate-300 hover:text-emerald-400">Profil Madrasah</a></div>
-        <div><a href="#program" class="text-slate-300 hover:text-emerald-400">Program Unggulan</a></div>
-        <div><a href="#direktori" class="text-slate-300 hover:text-emerald-400">Data Guru &amp; Siswa</a></div>
-        <div><a href="#berita" class="text-slate-300 hover:text-emerald-400">Berita &amp; Pengumuman</a></div>
-        <div><a href="#ppdb" class="text-slate-300 hover:text-emerald-400">Info PPDB</a></div>
+        <div class="font-bold text-teal-400 uppercase tracking-wider text-xs mb-2">Tautan Cepat</div>
+        <div><a href="#beranda" class="text-slate-300 hover:text-teal-400">Beranda</a></div>
+        <div><a href="#profil" class="text-slate-300 hover:text-teal-400">Profil Madrasah</a></div>
+        <div><a href="#program" class="text-slate-300 hover:text-teal-400">Program Unggulan</a></div>
+        <div><a href="#direktori" class="text-slate-300 hover:text-teal-400">Data Guru &amp; Siswa</a></div>
+        <div><a href="#berita" class="text-slate-300 hover:text-teal-400">Berita &amp; Pengumuman</a></div>
+        <div><a href="#ppdb" class="text-slate-300 hover:text-teal-400">Info PPDB</a></div>
       </div>
       <div class="lg:col-span-4">
-        <div class="font-bold text-emerald-400 uppercase tracking-wider text-xs mb-2">Lokasi Madrasah</div>
+        <div class="font-bold text-teal-400 uppercase tracking-wider text-xs mb-2">Lokasi Madrasah</div>
         <div class="rounded-2xl overflow-hidden border border-slate-700 bg-slate-900">
           <iframe src="https://www.google.com/maps?q=MIN+5+Pesisir+Selatan+Bayang&output=embed" class="w-full h-52 border-0" loading="lazy"></iframe>
         </div>
@@ -246,23 +248,23 @@
 
   <!-- MODAL PANEL ADMIN -->
   <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-6 border border-emerald-900/20">
-      <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between">
+    <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden my-6 border border-teal-900/20">
+      <div class="px-6 py-4 bg-teal-800 text-white flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-lg">Panel Admin Website MIN 5 Pesisir Selatan</h3>
-          <p class="text-xs text-emerald-100">Kelola Program, Berita, Galeri, Guru, Siswa, Profil &amp; Sinkron Online</p>
+          <p class="text-xs text-teal-100">Kelola Program, Berita, Galeri, Guru, Siswa, Profil &amp; Sinkron Online</p>
         </div>
         <div class="flex items-center gap-2">
           <button id="headerLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold transition">Logout Admin</button>
-          <button onclick="closeAdminModal()" class="px-3 py-1.5 rounded-lg bg-emerald-900/70 hover:bg-emerald-950 text-sm">✕</button>
+          <button onclick="closeAdminModal()" class="px-3 py-1.5 rounded-lg bg-teal-900/70 hover:bg-teal-950 text-sm">✕</button>
         </div>
       </div>
 
       <div id="adminLoginBox" class="p-8 max-w-md mx-auto space-y-4">
         <h4 class="text-xl font-bold text-slate-900">Masuk sebagai Admin</h4>
-        <input id="loginUser" type="text" autocomplete="username" placeholder="Username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-        <button onclick="loginAdmin()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition">Login Admin</button>
+        <input id="loginUser" type="text" autocomplete="username" placeholder="Username" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        <input id="loginPass" type="password" autocomplete="current-password" placeholder="Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+        <button onclick="loginAdmin()" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">Login Admin</button>
       </div>
 
       <div id="adminDashBox" class="hidden">
@@ -284,20 +286,20 @@
   <!-- MODAL DETAIL PROGRAM -->
   <div id="programDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
     <div class="max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 my-6">
-      <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between gap-3">
+      <div class="px-6 py-4 bg-teal-800 text-white flex items-center justify-between gap-3">
         <div>
-          <div class="text-[11px] uppercase tracking-wider text-emerald-200 font-bold">Detail Program Kegiatan</div>
+          <div class="text-[11px] uppercase tracking-wider text-teal-200 font-bold">Detail Program Kegiatan</div>
           <h3 id="pdTitle" class="font-extrabold text-lg">Nama Program</h3>
         </div>
-        <button onclick="closeProgramDetail()" class="px-3 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-950 text-sm font-bold">✕</button>
+        <button onclick="closeProgramDetail()" class="px-3 py-1.5 rounded-lg bg-teal-950/60 hover:bg-teal-950 text-sm font-bold">✕</button>
       </div>
       <div class="p-6 space-y-4">
         <div id="pdImageWrap" class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 hidden">
           <img id="pdImage" alt="Dokumentasi Program" class="w-full h-56 object-cover">
         </div>
         <div class="grid sm:grid-cols-2 gap-3 text-sm">
-          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
-            <div class="text-[11px] font-bold uppercase text-emerald-800">Jadwal / Tanggal Kegiatan</div>
+          <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200">
+            <div class="text-[11px] font-bold uppercase text-teal-800">Jadwal / Tanggal Kegiatan</div>
             <div id="pdDate" class="font-semibold text-slate-900 mt-0.5">-</div>
           </div>
           <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
@@ -315,7 +317,7 @@
         </div>
         <div class="flex flex-wrap justify-end gap-2 pt-2">
           <button id="pdEditBtn" onclick="editProgramFromModal()" class="hidden px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold">Edit Program Ini</button>
-          <button onclick="closeProgramDetail()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Tutup</button>
+          <button onclick="closeProgramDetail()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">Tutup</button>
         </div>
       </div>
     </div>
@@ -324,12 +326,12 @@
   <!-- MODAL DETAIL BERITA -->
   <div id="newsDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
     <div class="max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 my-6">
-      <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between gap-3">
+      <div class="px-6 py-4 bg-teal-800 text-white flex items-center justify-between gap-3">
         <div class="flex items-center gap-2 text-xs font-bold">
           <span id="ndTag" class="px-2.5 py-1 rounded-full bg-white/20">Pengumuman</span>
-          <span id="ndDate" class="text-emerald-100">-</span>
+          <span id="ndDate" class="text-teal-100">-</span>
         </div>
-        <button onclick="closeNewsDetail()" class="px-3 py-1.5 rounded-lg bg-emerald-950/60 hover:bg-emerald-950 text-sm font-bold">✕</button>
+        <button onclick="closeNewsDetail()" class="px-3 py-1.5 rounded-lg bg-teal-950/60 hover:bg-teal-950 text-sm font-bold">✕</button>
       </div>
       <div class="p-6 space-y-4">
         <div id="ndImageWrap" class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 hidden">
@@ -340,7 +342,7 @@
         <div id="ndBody" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
         <div class="flex flex-wrap justify-end gap-2 pt-2">
           <button id="ndEditBtn" onclick="editNewsFromModal()" class="hidden px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold">Edit Berita Ini</button>
-          <button onclick="closeNewsDetail()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">Tutup</button>
+          <button onclick="closeNewsDetail()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">Tutup</button>
         </div>
       </div>
     </div>
@@ -358,7 +360,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'min5_pessel_portal_final_v2';
+    const STORAGE_KEY = 'min5_pessel_portal_final_v3';
     const AUTH_KEY = 'min5_pessel_admin_auth_final_v2';
     const PPDB_FORM_PERMANENT = 'https://docs.google.com/forms/d/e/1FAIpQLSe1c0xfzoU2alpzcVnBIVQE5ZClqQdlzJG0DTBcw36h7Agm_g/viewform';
     const MAX_INLINE_IMAGE_BYTES = 220 * 1024;
@@ -457,24 +459,298 @@
     ];
 
     const EXCEL_STUDENTS_ALL = [
-      ["1","260101","3195084793","Kelas 1AX"],["2","260102","3206156463","Kelas 1AX"],["3","260103","3205536287","Kelas 1AX"],["4","260104","3199894280","Kelas 1AX"],["5","260105","3206113684","Kelas 1AX"],["6","260106","3192054060","Kelas 1AX"],["7","260107","3209678088","Kelas 1AX"],["8","260108","-","Kelas 1AX"],["9","260109","3190236357","Kelas 1AX"],["10","260110","3193159397","Kelas 1AX"],["11","260111","3190269071","Kelas 1AX"],["12","260112","3194597195","Kelas 1AX"],["13","260113","3202457355","Kelas 1AX"],["14","260114","3191178456","Kelas 1AX"],["15","260115","3204090874","Kelas 1AX"],["16","260116","3201882384","Kelas 1AX"],["17","260117","3190146267","Kelas 1AX"],["18","260118","3204099781","Kelas 1AX"],["19","260119","3207869151","Kelas 1AX"],["20","260120","3199029850","Kelas 1AX"],["21","260121","3195763902","Kelas 1AX"],["22","260122","3190993514","Kelas 1AX"],["23","260123","3200495506","Kelas 1AX"],
-      ["1","260201","3201746202","Kelas 1BX"],["2","260202","3206023941","Kelas 1BX"],["3","260203","3202693291","Kelas 1BX"],["4","260204","3190455945","Kelas 1BX"],["5","260205","3202284004","Kelas 1BX"],["6","260206","3202957071","Kelas 1BX"],["7","260207","3193358120","Kelas 1BX"],["8","260208","3209974841","Kelas 1BX"],["9","260209","-","Kelas 1BX"],["10","260210","3200551046","Kelas 1BX"],["11","260211","3196612949","Kelas 1BX"],["12","260212","3200051277","Kelas 1BX"],["13","260213","3207463691","Kelas 1BX"],["14","260214","3191867115","Kelas 1BX"],["15","260215","3205199106","Kelas 1BX"],["16","260216","3205147907","Kelas 1BX"],["17","260217","3194637993","Kelas 1BX"],["18","260218","3193951529","Kelas 1BX"],["19","260219","3201045331","Kelas 1BX"],["20","260220","-","Kelas 1BX"],["21","260221","-","Kelas 1BX"],["22","260222","3204577429","Kelas 1BX"],["23","260223","3194881711","Kelas 1BX"],
-      ["1","260301","3195394269","Kelas 1CX"],["2","260333","3196200528","Kelas 1CX"],["3","260302","-","Kelas 1CX"],["4","260303","3209049071","Kelas 1CX"],["5","260304","3205496075","Kelas 1CX"],["6","260305","3209178071","Kelas 1CX"],["7","260306","3191787874","Kelas 1CX"],["8","260307","3206453204","Kelas 1CX"],["9","260308","3209372230","Kelas 1CX"],["10","260309","-","Kelas 1CX"],["11","260310","3203157176","Kelas 1CX"],["12","260311","3219895337","Kelas 1CX"],["13","260312","3204405570","Kelas 1CX"],["14","260313","3192156715","Kelas 1CX"],["15","260314","3202888252","Kelas 1CX"],["16","260315","3199468845","Kelas 1CX"],["17","260316","3203295671","Kelas 1CX"],["18","260317","3197194919","Kelas 1CX"],["19","260318","3193163454","Kelas 1CX"],["20","260319","-","Kelas 1CX"],["21","260320","3202475762","Kelas 1CX"],["22","260321","3200816515","Kelas 1CX"],["23","260322","3191619652","Kelas 1CX"],["24","260323","3190408443","Kelas 1CX"],
-      ["1","250101","3197858604","Kelas 2AX"],["2","250102","3189607602","Kelas 2AX"],["3","250103","3187916783","Kelas 2AX"],["4","250104","3184839075","Kelas 2AX"],["5","250105","3181807924","Kelas 2AX"],["6","250106","3180123985","Kelas 2AX"],["7","250107","3197590624","Kelas 2AX"],["8","250108","3184652511","Kelas 2AX"],["9","250109","3198700829","Kelas 2AX"],["10","250110","3190431518","Kelas 2AX"],["11","250111","3187746622","Kelas 2AX"],["12","250112","-","Kelas 2AX"],["13","250113","3187778157","Kelas 2AX"],["14","250114","3191474426","Kelas 2AX"],["15","250115","3189651781","Kelas 2AX"],["16","250116","3197200244","Kelas 2AX"],
-      ["1","250201","3182772845","Kelas 2BX"],["2","250202","3180488922","Kelas 2BX"],["3","250203","3193559684","Kelas 2BX"],["4","250204","3197973055","Kelas 2BX"],["5","250230","3185149102","Kelas 2BX"],["6","250207","3191373116","Kelas 2BX"],["7","250208","3186780501","Kelas 2BX"],["8","250209","3180608366","Kelas 2BX"],["9","250210","3190428051","Kelas 2BX"],["10","250211","3199929348","Kelas 2BX"],["11","250212","3192934534","Kelas 2BX"],["12","250213","3199384112","Kelas 2BX"],["13","250040","-","Kelas 2BX"],["14","250214","3188725181","Kelas 2BX"],["15","250039","-","Kelas 2BX"],["16","250215","3184466607","Kelas 2BX"],["17","250021","3182211445","Kelas 2BX"],
-      ["1","250301","3191966283","Kelas 2CX"],["2","250302","3196717195","Kelas 2CX"],["3","250303","3198993469","Kelas 2CX"],["4","250304","3189039711","Kelas 2CX"],["5","250206","3188355449","Kelas 2CX"],["6","250306","3185942299","Kelas 2CX"],["7","250307","3198670688","Kelas 2CX"],["8","250308","3189571568","Kelas 2CX"],["9","250309","3187270175","Kelas 2CX"],["10","250310","3194050228","Kelas 2CX"],["11","250311","3187080479","Kelas 2CX"],["12","250312","3181029212","Kelas 2CX"],["13","250313","-","Kelas 2CX"],["14","250314","3188143679","Kelas 2CX"],["15","250315","3183887752","Kelas 2CX"],["16","250316","3183261597","Kelas 2CX"],
-      ["1","240101","3182392022","Kelas 3AX"],["2","240102","3174473505","Kelas 3AX"],["3","-","-","Kelas 3AX"],["4","240103","3181342528","Kelas 3AX"],["5","240104","3173757341","Kelas 3AX"],["6","240010","3187202775","Kelas 3AX"],["7","240106","3180110078","Kelas 3AX"],["8","240107","3171839694","Kelas 3AX"],["9","240108","3181808265","Kelas 3AX"],["10","240110","3182784948","Kelas 3AX"],["11","240111","3170795829","Kelas 3AX"],["12","240112","3186521926","Kelas 3AX"],["13","240113","3172618699","Kelas 3AX"],["14","240114","3177136806","Kelas 3AX"],["15","240115","3178405322","Kelas 3AX"],["16","240116","3185022073","Kelas 3AX"],["17","240117","3179096785","Kelas 3AX"],["18","240118","3176062322","Kelas 3AX"],
-      ["1","240201","3186510938","Kelas 3BX"],["2","240202","3187851086","Kelas 3BX"],["3","240203","3175310016","Kelas 3BX"],["4","240204","3184484543","Kelas 3BX"],["5","240205","3186567761","Kelas 3BX"],["6","240206","3172404676","Kelas 3BX"],["7","240307","3184627354","Kelas 3BX"],["8","240208","3189984424","Kelas 3BX"],["9","240209","3186367468","Kelas 3BX"],["10","-","3189124198","Kelas 3BX"],["11","240211","3179307439","Kelas 3BX"],["12","240212","3181530244","Kelas 3BX"],["13","240213","3187762886","Kelas 3BX"],["14","240008","3186892709","Kelas 3BX"],["15","-","3184979614","Kelas 3BX"],["16","240216","3172819896","Kelas 3BX"],["17","240217","3172927718","Kelas 3BX"],["18","240218","3171788434","Kelas 3BX"],["19","-","-","Kelas 3BX"],["20","203421","3185563553","Kelas 3BX"],
-      ["1","230101","3173182521","Kelas 4AX"],["2","230102","3161022962","Kelas 4AX"],["3","230104","3176278003","Kelas 4AX"],["4","230105","3171638926","Kelas 4AX"],["5","230106","3171187818","Kelas 4AX"],["6","230107","3177780592","Kelas 4AX"],["7","230108","3166598267","Kelas 4AX"],["8","230109","3179907000","Kelas 4AX"],["9","230110","3170778282","Kelas 4AX"],["10","230111","3172775385","Kelas 4AX"],["11","230112","3172016135","Kelas 4AX"],["12","230114","3173353203","Kelas 4AX"],["13","230116","3175882937","Kelas 4AX"],["14","230117","3174087263","Kelas 4AX"],["15","230118","3169532184","Kelas 4AX"],["16","230119","3179145289","Kelas 4AX"],["17","230120","3175646351","Kelas 4AX"],["18","230121","-","Kelas 4AX"],
-      ["1","230201","3171615698","Kelas 4BX"],["2","230202","3165872662","Kelas 4BX"],["3","230203","3166090513","Kelas 4BX"],["4","230204","3164811882","Kelas 4BX"],["5","230226","3167465514","Kelas 4BX"],["6","230205","3161821635","Kelas 4BX"],["7","230206","3169814252","Kelas 4BX"],["8","230207","3168932493","Kelas 4BX"],["9","230208","-","Kelas 4BX"],["10","230209","3166098293","Kelas 4BX"],["11","230210","3170214619","Kelas 4BX"],["12","230212","3178524053","Kelas 4BX"],["13","230213","3170521061","Kelas 4BX"],["14","230214","3176503391","Kelas 4BX"],["15","230215","3166631475","Kelas 4BX"],["16","230216","3160950445","Kelas 4BX"],["17","230115","3169797116","Kelas 4BX"],["18","-","3167782503","Kelas 4BX"],["19","220227","3155584965","Kelas 4BX"],["20","230218","-","Kelas 4BX"],["21","230219","3167287953","Kelas 4BX"],
-      ["1","220301","3150641116","Kelas 5AX"],["2","220102","-","Kelas 5AX"],["3","220302","-","Kelas 5AX"],["4","220303","3150303926","Kelas 5AX"],["5","220107","3160045493","Kelas 5AX"],["6","220305","3168053910","Kelas 5AX"],["7","-","3169957129","Kelas 5AX"],["8","220106","1234567843","Kelas 5AX"],["9","220307","3161176738","Kelas 5AX"],["10","220111","3160414710","Kelas 5AX"],["11","220112","3163480540","Kelas 5AX"],["12","220113","3167954645","Kelas 5AX"],["13","220114","3147596032","Kelas 5AX"],["14","-","3164866189","Kelas 5AX"],["15","220116","3162819662","Kelas 5AX"],["16","220117","-","Kelas 5AX"],["17","220313","-","Kelas 5AX"],["18","220119","3167780629","Kelas 5AX"],["19","220120","3160337578","Kelas 5AX"],["20","220121","3162886171","Kelas 5AX"],["21","220317","3153740355","Kelas 5AX"],["22","220319","3166221558","Kelas 5AX"],["23","220124","3162378327","Kelas 5AX"],["24","123456","3161159684","Kelas 5AX"],["25","220126","3162633558","Kelas 5AX"],["26","220020","3155949355","Kelas 5AX"],
-      ["1","220201","3164250107","Kelas 5BX"],["2","220202","-","Kelas 5BX"],["3","220002","3151406879","Kelas 5BX"],["4","220204","3153597746","Kelas 5BX"],["5","220205","-","Kelas 5BX"],["6","220203","1234567845","Kelas 5BX"],["7","220304","3169003685","Kelas 5BX"],["8","220306","3160469077","Kelas 5BX"],["9","220209","3160675597","Kelas 5BX"],["10","220308","3157902212","Kelas 5BX"],["11","220309","-","Kelas 5BX"],["12","220109","3166571378","Kelas 5BX"],["13","220213","3158688448","Kelas 5BX"],["14","220214","3166323625","Kelas 5BX"],["15","220310","3166495166","Kelas 5BX"],["16","220312","3160036088","Kelas 5BX"],["17","220217","3156864201","Kelas 5BX"],["18","220218","3153680196","Kelas 5BX"],["19","220219","3166462625","Kelas 5BX"],["20","220220","3161217689","Kelas 5BX"],["21","220212","-","Kelas 5BX"],["22","220314","3156507172","Kelas 5BX"],["23","220315","3152616291","Kelas 5BX"],["24","220316","3166284548","Kelas 5BX"],["25","220225","3169221144","Kelas 5BX"],["26","220226","3163017938","Kelas 5BX"],["27","220318","3155336718","Kelas 5BX"],
-      ["1","210001","3143438068","Kelas 6AX"],["2","-","-","Kelas 6AX"],["3","-","-","Kelas 6AX"],["4","210104","3152522275","Kelas 6AX"],["5","210105","3159631356","Kelas 6AX"],["6","-","3155749585","Kelas 6AX"],["7","210107","3147419215","Kelas 6AX"],["8","210108","3144048890","Kelas 6AX"],["9","210109","-","Kelas 6AX"],["10","210110","3159935266","Kelas 6AX"],["11","210111","-","Kelas 6AX"],["12","210112","-","Kelas 6AX"],["13","600542","3154775537","Kelas 6AX"],["14","210114","3144788456","Kelas 6AX"],["15","210115","3153507739","Kelas 6AX"],["16","210116","3146928186","Kelas 6AX"],["17","210117","3158060526","Kelas 6AX"],["18","202018","3149756312","Kelas 6AX"],["19","-","3150371698","Kelas 6AX"],["20","210120","-","Kelas 6AX"],
-      ["1","-","3152863257","Kelas 6BX"],["2","-","3155547024","Kelas 6BX"],["3","-","3147727536","Kelas 6BX"],["4","210204","3151157300","Kelas 6BX"],["5","210205","-","Kelas 6BX"],["6","210206","3144555411","Kelas 6BX"],["7","210207","3141627992","Kelas 6BX"],["8","210208","-","Kelas 6BX"],["9","210209","-","Kelas 6BX"],["10","210210","3157435908","Kelas 6BX"],["11","210211","-","Kelas 6BX"],["12","210212","3140898140","Kelas 6BX"],["13","210213","-","Kelas 6BX"],["14","210214","3153333427","Kelas 6BX"],["15","210215","3142570784","Kelas 6BX"],["16","210216","3151538609","Kelas 6BX"],["17","210217","-","Kelas 6BX"],["18","210218","3146204470","Kelas 6BX"],["19","210219","-","Kelas 6BX"]
+      ["1", "Kelas 1.A", "Ahmad Albiyan Ghivari", "260101", "3195084793", "Aktif"],
+      ["2", "Kelas 1.A", "Ahzan Zafran", "260102", "3206156463", "Aktif"],
+      ["3", "Kelas 1.A", "Alessia Batsaina Azema", "260103", "3205536287", "Aktif"],
+      ["4", "Kelas 1.A", "Alfatih Radeya Jefron", "260104", "3199894280", "Aktif"],
+      ["5", "Kelas 1.A", "ALISYA ANINDYA DHUSFY", "260105", "3206113684", "Aktif"],
+      ["6", "Kelas 1.A", "ANGGUN PERMATA RUNI", "260106", "3192054060", "Aktif"],
+      ["7", "Kelas 1.A", "AQIL ALFARAZEL", "260107", "3209678088", "Aktif"],
+      ["8", "Kelas 1.A", "ASSYAFA PUTRI KINARA", "260108", "-", "Aktif"],
+      ["9", "Kelas 1.A", "Atha Radeya Alfarezel", "260109", "3190236357", "Aktif"],
+      ["10", "Kelas 1.A", "Azlan Zaydan Hidayat", "260110", "3193159397", "Aktif"],
+      ["11", "Kelas 1.A", "Dzahra Kinanti", "260111", "3190269071", "Aktif"],
+      ["12", "Kelas 1.A", "FAIZ AL RASYID", "260112", "3194597195", "Aktif"],
+      ["13", "Kelas 1.A", "Hanin Raihana Syahira", "260113", "3202457355", "Aktif"],
+      ["14", "Kelas 1.A", "HILYA NURUL AZKIYA", "260114", "3191178456", "Aktif"],
+      ["15", "Kelas 1.A", "Kenzie Dylan Alfarizqi", "260115", "3204090874", "Aktif"],
+      ["16", "Kelas 1.A", "Mala Cantika", "260116", "3201882384", "Aktif"],
+      ["17", "Kelas 1.A", "Muhamad Rafaiz Pranata", "260117", "3190146267", "Aktif"],
+      ["18", "Kelas 1.A", "Muhamad Rafka Aydin", "260118", "3204099781", "Aktif"],
+      ["19", "Kelas 1.A", "NUWAIRA KHAIRUNNISA", "260119", "3207869151", "Aktif"],
+      ["20", "Kelas 1.A", "RAFANIA PUTRI IKHWAN", "260120", "3199029850", "Aktif"],
+      ["21", "Kelas 1.A", "SANIYAH MALAIKA", "260121", "3195763902", "Aktif"],
+      ["22", "Kelas 1.A", "SHAQUEENA HAFSHAH", "260122", "3190993514", "Aktif"],
+      ["23", "Kelas 1.A", "Sultan Arianda Pangestu", "260123", "3200495506", "Aktif"],
+      ["1", "Kelas 1.B", "AISYAH ARUMI SAFITRI", "260201", "3201746202", "Aktif"],
+      ["2", "Kelas 1.B", "AQIRRA NUR HAFIZAH", "260202", "3206023941", "Aktif"],
+      ["3", "Kelas 1.B", "ARISA LUANA", "260203", "3202693291", "Aktif"],
+      ["4", "Kelas 1.B", "Arsy Shafiatunnisa", "260204", "3190455945", "Aktif"],
+      ["5", "Kelas 1.B", "Arumi Almahyra Gani", "260205", "3202284004", "Aktif"],
+      ["6", "Kelas 1.B", "AZZAM ALFARENDRA", "260206", "3202957071", "Aktif"],
+      ["7", "Kelas 1.B", "DINDA CAHYA GAUZAN", "260207", "3193358120", "Aktif"],
+      ["8", "Kelas 1.B", "FALIH AQMAR SYABANI", "260208", "3209974841", "Aktif"],
+      ["9", "Kelas 1.B", "FEBRIANSA  SAPUTRA", "260209", "-", "Aktif"],
+      ["10", "Kelas 1.B", "Guntur Friadi Putra", "260210", "3200551046", "Aktif"],
+      ["11", "Kelas 1.B", "HABIL AKBAR GAUZAN", "260211", "3196612949", "Aktif"],
+      ["12", "Kelas 1.B", "HAFIZHU RAMADHAN VINDY", "260212", "3200051277", "Aktif"],
+      ["13", "Kelas 1.B", "HAYFA TALITHA", "260213", "3207463691", "Aktif"],
+      ["14", "Kelas 1.B", "Kayla Permata Audy", "260214", "3191867115", "Aktif"],
+      ["15", "Kelas 1.B", "LIHAM SYUBBANUL", "260215", "3205199106", "Aktif"],
+      ["16", "Kelas 1.B", "M. GIBRAN ALFARIZI", "260216", "3205147907", "Aktif"],
+      ["17", "Kelas 1.B", "MUHAMMAD AWA'IZ ATHHAR", "260217", "3194637993", "Aktif"],
+      ["18", "Kelas 1.B", "Muhammad Hanafi", "260218", "3193951529", "Aktif"],
+      ["19", "Kelas 1.B", "NADIEM IBRAHIM", "260219", "3201045331", "Aktif"],
+      ["20", "Kelas 1.B", "NASYIRA HUMAIRA LAJBI", "260220", "-", "Aktif"],
+      ["21", "Kelas 1.B", "NATHAN TRI AGUSTIAN", "260221", "-", "Aktif"],
+      ["22", "Kelas 1.B", "QHIANA JANNAH RAFIA", "260222", "3204577429", "Aktif"],
+      ["23", "Kelas 1.B", "Zaim Al-Atthar", "260223", "3194881711", "Aktif"],
+      ["1", "Kelas 1.C", "Afryanda Al Qibran", "260301", "3195394269", "Aktif"],
+      ["2", "Kelas 1.C", "ALIF BRILIAN ANUGRAH", "260333", "3196200528", "Aktif"],
+      ["3", "Kelas 1.C", "ANNASYA INARA MEGAN", "260302", "-", "Aktif"],
+      ["4", "Kelas 1.C", "Arsy Putri Juandika", "260303", "3209049071", "Aktif"],
+      ["5", "Kelas 1.C", "ATIKA APRILIYA", "260304", "3205496075", "Aktif"],
+      ["6", "Kelas 1.C", "AZKIA ALMAHIRA PUTRI", "260305", "3209178071", "Aktif"],
+      ["7", "Kelas 1.C", "DEFFRANS OKTARIAN RAFARDHAN", "260306", "3191787874", "Aktif"],
+      ["8", "Kelas 1.C", "Fathir Rasyid", "260307", "3206453204", "Aktif"],
+      ["9", "Kelas 1.C", "GHAFFI AKTAM KAIRULLAH", "260308", "3209372230", "Aktif"],
+      ["10", "Kelas 1.C", "HANIF TRI PUTRA", "260309", "-", "Aktif"],
+      ["11", "Kelas 1.C", "Jassian Ulan Andari", "260310", "3203157176", "Aktif"],
+      ["12", "Kelas 1.C", "Jihan Arsyila", "260311", "3219895337", "Aktif"],
+      ["13", "Kelas 1.C", "KHAIRUNNISA SALSABILA", "260312", "3204405570", "Aktif"],
+      ["14", "Kelas 1.C", "MUHAMMAD DHIKO ALHASAN", "260313", "3192156715", "Aktif"],
+      ["15", "Kelas 1.C", "Nabila Septiani", "260314", "3202888252", "Aktif"],
+      ["16", "Kelas 1.C", "NADIRA VAN REFI", "260315", "3199468845", "Aktif"],
+      ["17", "Kelas 1.C", "NAUFALYN ALESHA RABBANI", "260316", "3203295671", "Aktif"],
+      ["18", "Kelas 1.C", "NAZWA AZZAHRA", "260317", "3197194919", "Aktif"],
+      ["19", "Kelas 1.C", "QIANA JUVIAN", "260318", "3193163454", "Aktif"],
+      ["20", "Kelas 1.C", "RAHMAT HIDAYAT", "260319", "-", "Aktif"],
+      ["21", "Kelas 1.C", "RIFQI NUGRAHA PRATAMA", "260320", "3202475762", "Aktif"],
+      ["22", "Kelas 1.C", "RIZKI ALFARO", "260321", "3200816515", "Aktif"],
+      ["23", "Kelas 1.C", "Rizki Pratama Irzami", "260322", "3191619652", "Aktif"],
+      ["24", "Kelas 1.C", "Yusuf Latief", "260323", "3190408443", "Aktif"],
+      ["1", "Kelas 2.A", "ABDUL ZIKRI UTOMO", "250101", "3197858604", "Aktif"],
+      ["2", "Kelas 2.A", "AINA TALITA ZAHRAN", "250102", "3189607602", "Aktif"],
+      ["3", "Kelas 2.A", "ARAISYA PERMATA RESIL", "250103", "3187916783", "Aktif"],
+      ["4", "Kelas 2.A", "ARFAN ABDUL HAFIZ", "250104", "3184839075", "Aktif"],
+      ["5", "Kelas 2.A", "ARGA TRI PUTRA", "250105", "3181807924", "Aktif"],
+      ["6", "Kelas 2.A", "ATHARAUF FALAH", "250106", "3180123985", "Aktif"],
+      ["7", "Kelas 2.A", "FAHLAN DIANDRI RAMADHAN", "250107", "3197590624", "Aktif"],
+      ["8", "Kelas 2.A", "HANUM ALMAHYRA GANI", "250108", "3184652511", "Aktif"],
+      ["9", "Kelas 2.A", "JIHAN THALITA ULFA", "250109", "3198700829", "Aktif"],
+      ["10", "Kelas 2.A", "KHADAFI ALFARIZKI", "250110", "3190431518", "Aktif"],
+      ["11", "Kelas 2.A", "MUHAMMAD KHABIB SYAFRILDAR", "250111", "3187746622", "Aktif"],
+      ["12", "Kelas 2.A", "RAFIS KALFAHUL AZMI", "250112", "-", "Aktif"],
+      ["13", "Kelas 2.A", "RAFQI ALFAREZY", "250113", "3187778157", "Aktif"],
+      ["14", "Kelas 2.A", "SANDYA ZAHRA DARMAWAN", "250114", "3191474426", "Aktif"],
+      ["15", "Kelas 2.A", "SOFI SEPTIKA", "250115", "3189651781", "Aktif"],
+      ["16", "Kelas 2.A", "ZANNA KIRANIA", "250116", "3197200244", "Aktif"],
+      ["1", "Kelas 2.B", "ALIKA OKTAVIA", "250201", "3182772845", "Aktif"],
+      ["2", "Kelas 2.B", "ALYA INDAH SAPUTRI", "250202", "3180488922", "Aktif"],
+      ["3", "Kelas 2.B", "Arsyla Romesya Farzana", "250203", "3193559684", "Aktif"],
+      ["4", "Kelas 2.B", "ASYA ALMAHIRA", "250204", "3197973055", "Aktif"],
+      ["5", "Kelas 2.B", "DIRGANTARA PUTRA JAYA", "250230", "3185149102", "Aktif"],
+      ["6", "Kelas 2.B", "HAURA NAZHIFA", "250207", "3191373116", "Aktif"],
+      ["7", "Kelas 2.B", "HUMAIRAH MERZA", "250208", "3186780501", "Aktif"],
+      ["8", "Kelas 2.B", "KALEENA YULIAN", "250209", "3180608366", "Aktif"],
+      ["9", "Kelas 2.B", "KEVANO MULYA", "250210", "3190428051", "Aktif"],
+      ["10", "Kelas 2.B", "MANDALA ATQA ARTANABIL", "250211", "3199929348", "Aktif"],
+      ["11", "Kelas 2.B", "MIRZA UKAIL", "250212", "3192934534", "Aktif"],
+      ["12", "Kelas 2.B", "MUHAMMAD AL FATIH", "250213", "3199384112", "Aktif"],
+      ["13", "Kelas 2.B", "MUHAMMAD DZAKY ALFARUQH", "250040", "0000000067", "Aktif"],
+      ["14", "Kelas 2.B", "MUHAMMAD SHIDIQ ARSALAAN", "250214", "3188725181", "Aktif"],
+      ["15", "Kelas 2.B", "MUHANA JASMIN", "250039", "0000000070", "Aktif"],
+      ["16", "Kelas 2.B", "NIA OVI SARANIA", "250215", "3184466607", "Aktif"],
+      ["17", "Kelas 2.B", "SULTAN MUHAMMAD AL FATIH", "250021", "3182211445", "Aktif"],
+      ["1", "Kelas 2.C", "ADAM AL QADDAFI", "250301", "3191966283", "Aktif"],
+      ["2", "Kelas 2.C", "AL FATIH FARESTU", "250302", "3196717195", "Aktif"],
+      ["3", "Kelas 2.C", "AURELYA JUNIA DITRA", "250303", "3198993469", "Aktif"],
+      ["4", "Kelas 2.C", "AYRIN NUR AINI", "250304", "3189039711", "Aktif"],
+      ["5", "Kelas 2.C", "AZZAM AL-FHATIH", "250206", "3188355449", "Aktif"],
+      ["6", "Kelas 2.C", "FALISHA AZMYA SYAIFA", "250306", "3185942299", "Aktif"],
+      ["7", "Kelas 2.C", "hadid sharim maqil", "250307", "3198670688", "Aktif"],
+      ["8", "Kelas 2.C", "HANIFA ZAHWA", "250308", "3189571568", "Aktif"],
+      ["9", "Kelas 2.C", "JIHAN DINARA AHLAM", "250309", "3187270175", "Aktif"],
+      ["10", "Kelas 2.C", "LATIFA TANSIK", "250310", "3194050228", "Aktif"],
+      ["11", "Kelas 2.C", "LUTFI ABQARY MENDRI", "250311", "3187080479", "Aktif"],
+      ["12", "Kelas 2.C", "MUHAMMAD RAYYAN", "250312", "3181029212", "Aktif"],
+      ["13", "Kelas 2.C", "RAHEZ HANANDIKO MALIK", "250313", "-", "Aktif"],
+      ["14", "Kelas 2.C", "RASYID SEGARA WIJAYA", "250314", "3188143679", "Aktif"],
+      ["15", "Kelas 2.C", "VIOLA PRIMA DEWI", "250315", "3183887752", "Aktif"],
+      ["16", "Kelas 2.C", "ZELYNE ENZELYA", "250316", "3183261597", "Aktif"],
+      ["1", "Kelas 3.A", "AFIFAH NAHDA RAFANDA", "240101", "3182392022", "Aktif"],
+      ["2", "Kelas 3.A", "ALESHA FADHILLA AZZAHRA ADRI", "240102", "3174473505", "Aktif"],
+      ["3", "Kelas 3.A", "ARSYILA HARVI PUTRI", "000015", "0000000015", "Aktif"],
+      ["4", "Kelas 3.A", "ATHA ILLA ALISKANDARI", "240103", "3181342528", "Aktif"],
+      ["5", "Kelas 3.A", "ATHALLA ALIFIANDRA NEGORO", "240104", "3173757341", "Aktif"],
+      ["6", "Kelas 3.A", "CITRA RAHAYUNDA", "240010", "3187202775", "Aktif"],
+      ["7", "Kelas 3.A", "DEVANO VAN REFI", "240106", "3180110078", "Aktif"],
+      ["8", "Kelas 3.A", "DOLLY ANDOVA", "240107", "3171839694", "Aktif"],
+      ["9", "Kelas 3.A", "FAJAR HASAN MARYANTO", "240108", "3181808265", "Aktif"],
+      ["10", "Kelas 3.A", "IZZATY JANNAH AZHARI", "240110", "3182784948", "Aktif"],
+      ["11", "Kelas 3.A", "KANIA PUTRI RAHMADANI", "240111", "3170795829", "Aktif"],
+      ["12", "Kelas 3.A", "KARINA RASYADAH FELISTA", "240112", "3186521926", "Aktif"],
+      ["13", "Kelas 3.A", "KEENAN ARTALA MULYA", "240113", "3172618699", "Aktif"],
+      ["14", "Kelas 3.A", "NATA ARDIANSYAH", "240114", "3177136806", "Aktif"],
+      ["15", "Kelas 3.A", "RHEIVA CHIESA RAHMA", "240115", "3178405322", "Aktif"],
+      ["16", "Kelas 3.A", "SHAKEEL ABQARI YUDHIRA", "240116", "3185022073", "Aktif"],
+      ["17", "Kelas 3.A", "SULTAN MUHAMMAD ALFATIH", "240117", "3179096785", "Aktif"],
+      ["18", "Kelas 3.A", "ZALIKA YUMNI ZAFIRAH", "240118", "3176062322", "Aktif"],
+      ["1", "Kelas 3.B", "ALTHAFARIZQI RAMADHAN", "240201", "3186510938", "Aktif"],
+      ["2", "Kelas 3.B", "ARKANA ZHIAN ALFARIZQI", "240202", "3187851086", "Aktif"],
+      ["3", "Kelas 3.B", "ARSHELL SEPTYO EFFENDI", "240203", "3175310016", "Aktif"],
+      ["4", "Kelas 3.B", "ARUNI NAJMA ORLIN", "240204", "3184484543", "Aktif"],
+      ["5", "Kelas 3.B", "AULIA ANGGRAINI", "240205", "3186567761", "Aktif"],
+      ["6", "Kelas 3.B", "BARRAQ AL FATIH MUZZANI ILHMA", "240206", "3172404676", "Aktif"],
+      ["7", "Kelas 3.B", "DEVANO GHANI ZAIDAN", "240307", "3184627354", "Aktif"],
+      ["8", "Kelas 3.B", "DILAN AKBAR ALFATIH", "240208", "3189984424", "Aktif"],
+      ["9", "Kelas 3.B", "FAIZAN HAZIQ ALFURQANI", "240209", "3186367468", "Aktif"],
+      ["10", "Kelas 3.B", "Ibrahim Putra Ayril", "000018", "3189124198", "Aktif"],
+      ["11", "Kelas 3.B", "KHALISHA JUVIAN", "240211", "3179307439", "Aktif"],
+      ["12", "Kelas 3.B", "KIRAL FAWAZ AL-FATIH", "240212", "3181530244", "Aktif"],
+      ["13", "Kelas 3.B", "LUTHFI DEJA  PRATAMA", "240213", "3187762886", "Aktif"],
+      ["14", "Kelas 3.B", "MESYA ALNIA", "240008", "3186892709", "Aktif"],
+      ["15", "Kelas 3.B", "Muhammad Arsyadul Anwar", "000017", "3184979614", "Aktif"],
+      ["16", "Kelas 3.B", "MUHAMMAD RAFIF", "240216", "3172819896", "Aktif"],
+      ["17", "Kelas 3.B", "OKTRIA AL FATHAN", "240217", "3172927718", "Aktif"],
+      ["18", "Kelas 3.B", "QATRUNNADA HALIM", "240218", "3171788434", "Aktif"],
+      ["19", "Kelas 3.B", "RAIHAN RAHMATULLAH", "000016", "-", "Aktif"],
+      ["20", "Kelas 3.B", "SYAUQI ZUL AZMI", "203421", "3185563553", "Aktif"],
+      ["1", "Kelas 4.A", "AHMAD HAZIRATUL SIDDIQ", "230101", "3173182521", "Aktif"],
+      ["2", "Kelas 4.A", "ALBY LUTFY FOCHRY", "230102", "3161022962", "Aktif"],
+      ["3", "Kelas 4.A", "ARSYAD JUANDIKA", "230104", "3176278003", "Aktif"],
+      ["4", "Kelas 4.A", "AULIAN AHMAD BASIRA", "230105", "3171638926", "Aktif"],
+      ["5", "Kelas 4.A", "BILQIS ARITASSA", "230106", "3171187818", "Aktif"],
+      ["6", "Kelas 4.A", "DEZHA KAMEELA", "230107", "3177780592", "Aktif"],
+      ["7", "Kelas 4.A", "FADIYOF ANUGRAH", "230108", "3166598267", "Aktif"],
+      ["8", "Kelas 4.A", "FARIS HAZMI PUTRA", "230109", "3179907000", "Aktif"],
+      ["9", "Kelas 4.A", "FAZIA IHSANI AKLI", "230110", "3170778282", "Aktif"],
+      ["10", "Kelas 4.A", "HAFIZ FEBRIAN GUSMAN", "230111", "3172775385", "Aktif"],
+      ["11", "Kelas 4.A", "NAYKA RAHMADIAN SAPUTRI", "230112", "3172016135", "Aktif"],
+      ["12", "Kelas 4.A", "PARSA WINGGA JUSEAN", "230114", "3173353203", "Aktif"],
+      ["13", "Kelas 4.A", "RAISYA APRILYANA DWIANDA", "230116", "3175882937", "Aktif"],
+      ["14", "Kelas 4.A", "RASYID AL MAGHRIBI", "230117", "3174087263", "Aktif"],
+      ["15", "Kelas 4.A", "RIZKI SEGARA WIJAYA", "230118", "3169532184", "Aktif"],
+      ["16", "Kelas 4.A", "SHAKIRA PUTRI YUDHIRA", "230119", "3179145289", "Aktif"],
+      ["17", "Kelas 4.A", "ZHAKI SUHENDRA", "230120", "3175646351", "Aktif"],
+      ["18", "Kelas 4.A", "ZULFA AZZAHILAH", "230121", "0171916388", "Aktif"],
+      ["1", "Kelas 4.B", "ACHMAD ARKAN WIRATAMA", "230201", "3171615698", "Aktif"],
+      ["2", "Kelas 4.B", "AHMAD DILON OKTA VIANSYAH", "230202", "3165872662", "Aktif"],
+      ["3", "Kelas 4.B", "AJENG AULIA SYAFIRA", "230203", "3166090513", "Aktif"],
+      ["4", "Kelas 4.B", "ALFATTIH", "230204", "3164811882", "Aktif"],
+      ["5", "Kelas 4.B", "ANDIKA ADAM ISKANI", "230226", "3167465514", "Aktif"],
+      ["6", "Kelas 4.B", "ANNASYA ADREENA SAILA", "230205", "3161821635", "Aktif"],
+      ["7", "Kelas 4.B", "AZAN DIFITRI", "230206", "3169814252", "Aktif"],
+      ["8", "Kelas 4.B", "BILQIS PUTRI RIZISHKY", "230207", "3168932493", "Aktif"],
+      ["9", "Kelas 4.B", "BRILLIANT PRANAJA", "230208", "0166914824", "Aktif"],
+      ["10", "Kelas 4.B", "DAFA RADINKA", "230209", "3166098293", "Aktif"],
+      ["11", "Kelas 4.B", "GHAZIAN BUANA", "230210", "3170214619", "Aktif"],
+      ["12", "Kelas 4.B", "LUTHVY WAHYU RAMDANI", "230212", "3178524053", "Aktif"],
+      ["13", "Kelas 4.B", "M. ARKAN WIRATAMA", "230213", "3170521061", "Aktif"],
+      ["14", "Kelas 4.B", "MUHAMMAD FURQON", "230214", "3176503391", "Aktif"],
+      ["15", "Kelas 4.B", "MUHAMMAD GABRIEL ADITYA", "230215", "3166631475", "Aktif"],
+      ["16", "Kelas 4.B", "NAURA CAHAYA ADVI", "230216", "3160950445", "Aktif"],
+      ["17", "Kelas 4.B", "PRADIPTA GIBRAN MAULANA DHUSFY", "230115", "3169797116", "Aktif"],
+      ["18", "Kelas 4.B", "REVA PUTRI SANTIKA", "025138", "3167782503", "Aktif"],
+      ["19", "Kelas 4.B", "ROJI AL GHANY", "220227", "3155584965", "Aktif"],
+      ["20", "Kelas 4.B", "SHAKILA AZZAHRA RICHI", "230218", "0163883145", "Aktif"],
+      ["21", "Kelas 4.B", "SITI NUR AMINAH", "230219", "3167287953", "Aktif"],
+      ["1", "Kelas 5.A", "ADEEVA NAHDIA RAFANDA", "220301", "3150641116", "Aktif"],
+      ["2", "Kelas 5.A", "ADHYASTA LOVENDRA", "220102", "0155082028", "Aktif"],
+      ["3", "Kelas 5.A", "ARKANA ASTRIVONANDA", "220302", "0161462125", "Aktif"],
+      ["4", "Kelas 5.A", "ARVIL SMESTA CANA", "220303", "3150303926", "Aktif"],
+      ["5", "Kelas 5.A", "BUNGA RETNI", "220107", "3160045493", "Aktif"],
+      ["6", "Kelas 5.A", "CINTA ELVI ADI PUTRI", "220305", "3168053910", "Aktif"],
+      ["7", "Kelas 5.A", "DEHHAN BILFAQIH ALDETIS", "000003", "3169957129", "Aktif"],
+      ["8", "Kelas 5.A", "DIO ANDOVI PUTRA", "220106", "1234567843", "Aktif"],
+      ["9", "Kelas 5.A", "FADHIKA APRILIO HIDAYAT", "220307", "3161176738", "Aktif"],
+      ["10", "Kelas 5.A", "FALLEN AHMAD ALFAYED", "220111", "3160414710", "Aktif"],
+      ["11", "Kelas 5.A", "FAZILA MAINENDRA", "220112", "3163480540", "Aktif"],
+      ["12", "Kelas 5.A", "HANIFATUL KHAIRAT REZA", "220113", "3167954645", "Aktif"],
+      ["13", "Kelas 5.A", "IRVAN KURNIA SANDI", "220114", "3147596032", "Aktif"],
+      ["14", "Kelas 5.A", "JOVAN YUDHISTIRA", "000000", "3164866189", "Aktif"],
+      ["15", "Kelas 5.A", "MEZZANO DHIRGAM AL FATTAN", "220116", "3162819662", "Aktif"],
+      ["16", "Kelas 5.A", "MUHAMMAD DZENO", "220117", "0151998398", "Aktif"],
+      ["17", "Kelas 5.A", "MUHAMMAD REYHAN BRAVINS", "220313", "0152772499", "Aktif"],
+      ["18", "Kelas 5.A", "NADZIFAH FERTIA", "220119", "3167780629", "Aktif"],
+      ["19", "Kelas 5.A", "PRANAJA KAYANA FAUSTA", "220120", "3160337578", "Aktif"],
+      ["20", "Kelas 5.A", "RAVEL JULI ANDRA", "220121", "3162886171", "Aktif"],
+      ["21", "Kelas 5.A", "RENAISYA OKTAVIA HALIM", "220317", "3153740355", "Aktif"],
+      ["22", "Kelas 5.A", "SHABRINA AL KANZU SAFIYA ILHAM", "220319", "3166221558", "Aktif"],
+      ["23", "Kelas 5.A", "SHAZIA PUTRI AHDA", "220124", "3162378327", "Aktif"],
+      ["24", "Kelas 5.A", "TRISTAN CANDRA", "123456", "3161159684", "Aktif"],
+      ["25", "Kelas 5.A", "WILDAN APDYLLAH VINDY", "220126", "3162633558", "Aktif"],
+      ["26", "Kelas 5.A", "ZULFIGAR HELFIT", "220020", "3155949355", "Aktif"],
+      ["1", "Kelas 5.B", "AHZA RUNAKO ARSENIO", "220201", "3164250107", "Aktif"],
+      ["2", "Kelas 5.B", "ALYA PUTRI RASYADI", "220202", "0169890053", "Aktif"],
+      ["3", "Kelas 5.B", "ANNISA NUR SOFIANTI", "220002", "3151406879", "Aktif"],
+      ["4", "Kelas 5.B", "AQILA SEPTIANI", "220204", "3153597746", "Aktif"],
+      ["5", "Kelas 5.B", "ATHIFA ULYA FAZILA", "220205", "0162223174", "Aktif"],
+      ["6", "Kelas 5.B", "AURA PUTRI ADISA", "220203", "1234567845", "Aktif"],
+      ["7", "Kelas 5.B", "AZZAM MUHAMMAD RIZKI", "220304", "3169003685", "Aktif"],
+      ["8", "Kelas 5.B", "DYANDRA RAKHA KHIRATA", "220306", "3160469077", "Aktif"],
+      ["9", "Kelas 5.B", "FILSABI REZKY", "220209", "3160675597", "Aktif"],
+      ["10", "Kelas 5.B", "FIO ALFIANTO", "220308", "3157902212", "Aktif"],
+      ["11", "Kelas 5.B", "GHAZALY ALMAHIR", "220309", "0138212712", "Aktif"],
+      ["12", "Kelas 5.B", "GIBRAN WARDANA", "220109", "3166571378", "Aktif"],
+      ["13", "Kelas 5.B", "HABIB AKYLA RAJENDRA", "220213", "3158688448", "Aktif"],
+      ["14", "Kelas 5.B", "HAMDA PRAMDANA AYUDA", "220214", "3166323625", "Aktif"],
+      ["15", "Kelas 5.B", "HAZEL PUTRI KARNAEN", "220310", "3166495166", "Aktif"],
+      ["16", "Kelas 5.B", "KEYLO GABRIEL YOZA", "220312", "3160036088", "Aktif"],
+      ["17", "Kelas 5.B", "MUHAMAD ABIYYU AUFAR", "220217", "3156864201", "Aktif"],
+      ["18", "Kelas 5.B", "MUHAMAD FAJAR", "220218", "3153680196", "Aktif"],
+      ["19", "Kelas 5.B", "MUHAMMAD FARUQ NEOS", "220219", "3166462625", "Aktif"],
+      ["20", "Kelas 5.B", "MUHAMMAD HAFIZ", "220220", "3161217689", "Aktif"],
+      ["21", "Kelas 5.B", "MUHAMMAD ZENO AKBAR", "220212", "0000000111", "Aktif"],
+      ["22", "Kelas 5.B", "NACITA DISYA", "220314", "3156507172", "Aktif"],
+      ["23", "Kelas 5.B", "NADHIFA JEFRI HUSNI", "220315", "3152616291", "Aktif"],
+      ["24", "Kelas 5.B", "RAFA AFLAHUL KHALASH", "220316", "3166284548", "Aktif"],
+      ["25", "Kelas 5.B", "RAFATHAN AFENDO AL AYYUBI", "220225", "3169221144", "Aktif"],
+      ["26", "Kelas 5.B", "RANIA FARAHIYAH KURNIAWAN", "220226", "3163017938", "Aktif"],
+      ["27", "Kelas 5.B", "SAZYA AQILLA", "220318", "3155336718", "Aktif"],
+      ["1", "Kelas 6.A", "ABDHAN IRHAB", "210001", "3143438068", "Aktif"],
+      ["2", "Kelas 6.A", "AIDA ZAFIRA FITRIAH", "000600", "0145420412", "Aktif"],
+      ["3", "Kelas 6.A", "AISYAH PUTRI", "-", "0141321696", "Aktif"],
+      ["4", "Kelas 6.A", "ALISHA ZAHRA MECCA", "210104", "3152522275", "Aktif"],
+      ["5", "Kelas 6.A", "BILQIS NAIMATUL KHAIRA", "210105", "3159631356", "Aktif"],
+      ["6", "Kelas 6.A", "BILQIS PUTRI RAHMAN", "000559", "3155749585", "Aktif"],
+      ["7", "Kelas 6.A", "DINDA AULIA", "210107", "3147419215", "Aktif"],
+      ["8", "Kelas 6.A", "DWI NABILA ZHAHIRAH", "210108", "3144048890", "Aktif"],
+      ["9", "Kelas 6.A", "FATHAN AL MAISAN GHANI", "210109", "0153549576", "Aktif"],
+      ["10", "Kelas 6.A", "FAYOLA APRILIYAN", "210110", "3159935266", "Aktif"],
+      ["11", "Kelas 6.A", "GEFRAN ALVANO RAHMAN", "210111", "0145112491", "Aktif"],
+      ["12", "Kelas 6.A", "LAURA CINTA KASIH", "210112", "0158082889", "Aktif"],
+      ["13", "Kelas 6.A", "MUHAMMAD DAFFA ALGIFHARI", "600542", "3154775537", "Aktif"],
+      ["14", "Kelas 6.A", "MUHAMMAD GHANI", "210114", "3144788456", "Aktif"],
+      ["15", "Kelas 6.A", "RADITYA REPANDA", "210115", "3153507739", "Aktif"],
+      ["16", "Kelas 6.A", "RASYA SALSHA BHILA", "210116", "3146928186", "Aktif"],
+      ["17", "Kelas 6.A", "SALSABILA HALIM", "210117", "3158060526", "Aktif"],
+      ["18", "Kelas 6.A", "SALSABILA NADHIFA", "202018", "3149756312", "Aktif"],
+      ["19", "Kelas 6.A", "SOVIA RAHMAWATI", "000550", "3150371698", "Aktif"],
+      ["20", "Kelas 6.A", "ZALFA ANDRIANTI", "-", "0141155450", "Aktif"],
+      ["1", "Kelas 6.B", "AFIF AHWAL SAID", "000541", "3152863257", "Aktif"],
+      ["2", "Kelas 6.B", "BELVIA PUTRIA DENESYA", "000513", "3155547024", "Aktif"],
+      ["3", "Kelas 6.B", "FATHAN ZHAFRAN KHAIRI", "000537", "3147727536", "Aktif"],
+      ["4", "Kelas 6.B", "FAUZIAH FATIN", "210204", "3151157300", "Aktif"],
+      ["5", "Kelas 6.B", "FRANDA KHAIRANI", "210205", "0147793325", "Aktif"],
+      ["6", "Kelas 6.B", "HANIFA RASYIDA", "210206", "3144555411", "Aktif"],
+      ["7", "Kelas 6.B", "KAINA ALESHANEE YULIAN", "210207", "3141627992", "Aktif"],
+      ["8", "Kelas 6.B", "MUHAMMAD AL FAIZI", "210208", "0159434443", "Aktif"],
+      ["9", "Kelas 6.B", "MUHAMMAD AZKA", "210209", "0154386189", "Aktif"],
+      ["10", "Kelas 6.B", "MUHAMMAD HAFIZH AL ZIKRI", "210210", "3157435908", "Aktif"],
+      ["11", "Kelas 6.B", "RAFAEL HERIANTO", "210211", "0156420403", "Aktif"],
+      ["12", "Kelas 6.B", "RAFEL TRI RAMADHAN", "210212", "3140898140", "Aktif"],
+      ["13", "Kelas 6.B", "RAHMAT ALI ASSIDIQI", "210213", "0158091534", "Aktif"],
+      ["14", "Kelas 6.B", "RAJA ALI YANDRA KARIMATA", "210214", "3153333427", "Aktif"],
+      ["15", "Kelas 6.B", "RATU NAFISA ARDIALIS", "210215", "3142570784", "Aktif"],
+      ["16", "Kelas 6.B", "THANIA AFIYAH PUTRI", "210216", "3151538609", "Aktif"],
+      ["17", "Kelas 6.B", "YUSUF", "210217", "0153849015", "Aktif"],
+      ["18", "Kelas 6.B", "ZAHWA ZALYANTI", "210218", "3146204470", "Aktif"],
+      ["19", "Kelas 6.B", "ZELFA ADHA PUTRI", "210219", "0145226150", "Aktif"]
     ];
 
     const ALL_STUDENTS = EXCEL_STUDENTS_ALL.map((r, i) => ({
-      id: 'st_' + (i + 1), no: r[0], nis: r[1], nisn: r[2], rombel: r[3], status: 'Aktif'
+      id: 'st_' + (i + 1), no: r[0], rombel: r[1], name: r[2], nis: r[3], nisn: r[4], status: r[5] || 'Aktif'
     }));
 
     const DEFAULT_DATA = {
@@ -568,7 +844,7 @@
       const el = document.getElementById('syncStatusFooter');
       if (!el) return;
       el.textContent = text;
-      el.className = ok ? 'text-emerald-400 font-semibold' : 'text-amber-300';
+      el.className = ok ? 'text-teal-400 font-semibold' : 'text-amber-300';
     }
 
     function saveLocalOnly(obj) {
@@ -772,18 +1048,18 @@
         <a href="${escapeAttr(st.target || '#beranda')}" class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:-translate-y-0.5 transition block">
           <div class="text-3xl font-extrabold text-slate-900">${escapeHtml(st.value)}</div>
           <div class="text-sm text-slate-600 mt-1">${escapeHtml(st.label)}</div>
-          ${st.linkText ? `<div class="text-xs font-bold text-emerald-700 mt-2">${escapeHtml(st.linkText)}</div>` : ''}
+          ${st.linkText ? `<div class="text-xs font-bold text-teal-700 mt-2">${escapeHtml(st.linkText)}</div>` : ''}
         </a>
       `).join('');
 
       document.getElementById('programGrid').innerHTML = state.programs.map((pr, idx) => `
-        <button type="button" onclick="openProgramDetail(${idx})" class="text-left p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between space-y-3 group">
+        <button type="button" onclick="openProgramDetail(${idx})" class="text-left p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:shadow-md transition flex flex-col justify-between space-y-3 group">
           <div class="space-y-2.5 w-full">
             ${pr.image ? `<img id="progImg_${idx}" alt="${escapeAttr(pr.title)}" class="w-full h-36 object-cover rounded-xl border border-slate-200">` : ''}
-            <h3 class="font-bold text-lg text-emerald-950 group-hover:text-emerald-700 transition">${escapeHtml(pr.title)}</h3>
+            <h3 class="font-bold text-lg text-teal-950 group-hover:text-teal-700 transition">${escapeHtml(pr.title)}</h3>
             <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(pr.desc)}</p>
           </div>
-          <div class="w-full pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-emerald-700">
+          <div class="w-full pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs font-bold text-teal-700">
             <span>${pr.coach ? escapeHtml(pr.coach) : 'Lihat Detail'}</span>
             <span>Selengkapnya →</span>
           </div>
@@ -802,13 +1078,13 @@
           <div class="space-y-2.5">
             ${n.image ? `<img id="newsImg_${idx}" alt="${escapeAttr(n.title)}" class="w-full h-40 object-cover rounded-xl border border-slate-200">` : ''}
             <div class="flex items-center justify-between text-xs">
-              <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">${escapeHtml(n.tag)}</span>
+              <span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 font-bold">${escapeHtml(n.tag)}</span>
               <span class="text-slate-500">${escapeHtml(formatDateIndo(n.date))}</span>
             </div>
             <h3 class="font-bold text-lg text-slate-900">${escapeHtml(n.title)}</h3>
             <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(n.body)}</p>
           </div>
-          <button onclick="openNewsDetail(${idx})" class="text-left text-sm font-bold text-emerald-700 hover:underline">Baca Selengkapnya →</button>
+          <button onclick="openNewsDetail(${idx})" class="text-left text-sm font-bold text-teal-700 hover:underline">Baca Selengkapnya →</button>
         </article>
       `).join('');
       state.news.forEach((n, idx) => {
@@ -830,7 +1106,7 @@
               </div>
               <figcaption class="p-3.5 text-sm font-semibold text-white bg-gradient-to-t from-slate-950/90 to-slate-900/70 flex items-center justify-between gap-2">
                 <span class="truncate">${escapeHtml(g.caption)}</span>
-                <a href="${escapeAttr(g.url)}" target="_blank" rel="noopener" class="text-[11px] font-bold text-emerald-300 hover:underline shrink-0">YouTube ↗</a>
+                <a href="${escapeAttr(g.url)}" target="_blank" rel="noopener" class="text-[11px] font-bold text-teal-300 hover:underline shrink-0">YouTube ↗</a>
               </figcaption>
             </figure>`;
         }
@@ -839,7 +1115,7 @@
             <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 relative group">
               <div id="galVidWrap_${i}" class="relative cursor-pointer overflow-hidden bg-slate-950">
                 <div class="absolute inset-0 bg-slate-950/35 flex items-center justify-center z-10">
-                  <span class="w-14 h-14 rounded-full bg-emerald-600/95 text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">▶</span>
+                  <span class="w-14 h-14 rounded-full bg-teal-600/95 text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">▶</span>
                 </div>
               </div>
               <figcaption class="p-3.5 text-sm font-semibold text-white bg-gradient-to-t from-slate-950/90 to-slate-900/70 truncate">${escapeHtml(g.caption)}</figcaption>
@@ -930,8 +1206,8 @@
 
     function switchDirTab(tab) {
       currentDirTab = tab;
-      document.getElementById('tabGuru').className = tab === 'guru' ? 'px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold transition' : 'px-4 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-sm font-bold transition';
-      document.getElementById('tabSiswa').className = tab === 'siswa' ? 'px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-bold transition' : 'px-4 py-2.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-sm font-bold transition';
+      document.getElementById('tabGuru').className = tab === 'guru' ? 'px-4 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold transition' : 'px-4 py-2.5 rounded-xl bg-white border border-teal-300 text-teal-800 text-sm font-bold transition';
+      document.getElementById('tabSiswa').className = tab === 'siswa' ? 'px-4 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-bold transition' : 'px-4 py-2.5 rounded-xl bg-white border border-teal-300 text-teal-800 text-sm font-bold transition';
       const filter = document.getElementById('dirFilter');
       if (tab === 'guru') {
         const statuses = [...new Set(state.teachers.map(x => x.status).filter(Boolean))];
@@ -953,10 +1229,10 @@
         const rows = state.teachers.filter(t => (!f || t.status === f) && (!q || JSON.stringify(t).toLowerCase().includes(q)));
         document.getElementById('dirCountBadge').textContent = `Menampilkan ${rows.length} dari ${state.teachers.length} data`;
         document.getElementById('dirTbody').innerHTML = rows.map((t, i) => `
-          <tr class="hover:bg-emerald-50/40">
+          <tr class="hover:bg-teal-50/40">
             <td class="py-3 px-4">${i + 1}</td>
             <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(t.name)}</td>
-            <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">${escapeHtml(t.status)}</span></td>
+            <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">${escapeHtml(t.status)}</span></td>
             <td class="py-3 px-4">${escapeHtml(t.rank)}</td>
             <td class="py-3 px-4 font-mono text-xs">${escapeHtml(mask ? maskLastThree(t.nip) : t.nip)}</td>
             <td class="py-3 px-4 font-mono text-xs">${escapeHtml(mask ? maskLastThree(t.nuptk) : t.nuptk)}</td>
@@ -970,7 +1246,7 @@
         const rows = state.students.filter(s => (!f || s.rombel === f) && (!q || [s.no, s.rombel, s.name, s.nis, s.nisn, s.status].join(' ').toLowerCase().includes(q)));
         document.getElementById('dirCountBadge').textContent = `Menampilkan ${rows.length} dari ${state.students.length} data`;
         document.getElementById('dirTbody').innerHTML = rows.map((s, i) => `
-          <tr class="hover:bg-emerald-50/40">
+          <tr class="hover:bg-teal-50/40">
             <td class="py-3 px-4">${escapeHtml(s.no || (i + 1))}</td>
             <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(s.rombel)}</td>
             <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(s.name || '-')}</td>
@@ -1027,7 +1303,7 @@
 
     function renderAdminTabs() {
       adminTabs.innerHTML = ADMIN_SECTIONS.map(([k, lbl]) => `
-        <button onclick="currentAdminTab='${k}';editingContext=null;renderAdminTabs();" class="px-3.5 py-2 rounded-xl ${currentAdminTab===k?'bg-emerald-50 text-emerald-800 border-b-2 border-emerald-700':'text-slate-600 hover:bg-slate-100'}">${lbl()}</button>
+        <button onclick="currentAdminTab='${k}';editingContext=null;renderAdminTabs();" class="px-3.5 py-2 rounded-xl ${currentAdminTab===k?'bg-teal-50 text-teal-800 border-b-2 border-teal-700':'text-slate-600 hover:bg-slate-100'}">${lbl()}</button>
       `).join('');
       renderAdminContent();
     }
@@ -1086,7 +1362,7 @@
               </label>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="saveCloudConfig()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">Simpan Konfigurasi</button>
+              <button onclick="saveCloudConfig()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold">Simpan Konfigurasi</button>
               <button onclick="pushCloudState(true)" class="px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold">Kirim Data Sekarang</button>
               <button onclick="pullCloudState(true)" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-sm font-bold">Tarik Data Terbaru</button>
             </div>
@@ -1108,7 +1384,7 @@
               <label class="text-xs font-bold">Visi<textarea id="fVisi" rows="2" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(s.visi)}</textarea></label>
               <label class="text-xs font-bold">Misi<textarea id="fMisi" rows="2" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(s.misi)}</textarea></label>
             </div>
-            <button onclick="saveProfilAdmin()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">Simpan Profil</button>
+            <button onclick="saveProfilAdmin()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold">Simpan Profil</button>
           </div>`;
         return;
       }
@@ -1126,7 +1402,7 @@
               <label class="text-xs font-bold md:col-span-2">Alamat<input id="fAddr" value="${escapeAttr(s.address)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
               <label class="text-xs font-bold md:col-span-2">Catatan PPDB<input id="fPpdbNote" value="${escapeAttr(s.ppdbNote)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
             </div>
-            <button onclick="savePpdbAdmin()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">Simpan PPDB &amp; Kontak</button>
+            <button onclick="savePpdbAdmin()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold">Simpan PPDB &amp; Kontak</button>
           </div>`;
         return;
       }
@@ -1137,7 +1413,7 @@
             <label class="flex items-center gap-2 text-sm font-semibold"><input id="fMaskPub" type="checkbox" ${state.maskSensitivePublic ? 'checked' : ''}>Samarkan 3 digit terakhir (xxx) pada tampilan publik</label>
             <label class="text-xs font-bold block">Username Admin<input id="fUser" value="${escapeAttr(state.creds.user)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold block">Password Baru<input id="fPass" type="password" value="${escapeAttr(state.creds.pass)}" class="mt-1 w-full px-3 py-2.5 rounded-xl border text-sm font-normal"></label>
-            <button onclick="saveSecurityAdmin()" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">Simpan Akun &amp; Privasi</button>
+            <button onclick="saveSecurityAdmin()" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold">Simpan Akun &amp; Privasi</button>
           </div>`;
         return;
       }
@@ -1146,15 +1422,23 @@
       const arrKey = map[currentAdminTab];
       const list = state[arrKey];
       box.innerHTML = `
-        <div class="flex justify-between items-center">
+        <div class="flex flex-wrap justify-between items-center gap-2">
           <h4 class="font-bold text-slate-900">Kelola ${currentAdminTab.toUpperCase()} (${list.length})</h4>
-          <button onclick="editingContext='new';renderAdminContent();" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">+ Tambah Data</button>
+          <div class="flex flex-wrap items-center gap-2">
+            ${currentAdminTab === 'siswa' ? `
+              <button onclick="exportStudentsExcel()" class="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold">Export Excel</button>
+              <label class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-bold cursor-pointer">
+                Import Excel <input type="file" accept=".xlsx,.xls,.csv" onchange="importStudentsExcel(event)" class="hidden">
+              </label>
+            ` : ''}
+            <button onclick="editingContext='new';renderAdminContent();" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">+ Tambah Data</button>
+          </div>
         </div>
         <div class="space-y-2.5">
           ${list.slice(0, 400).map((item, idx) => `
             <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div class="text-sm">
-                <span class="font-bold text-slate-900">${escapeHtml(item.name || item.title || item.label || item.caption || (item.rombel + ' — NIS ' + maskLastThree(item.nis)))}</span>
+                <span class="font-bold text-slate-900">${escapeHtml(item.name ? (item.rombel ? item.name + ' (' + item.rombel + ')' : item.name) : (item.title || item.label || item.caption || (item.rombel + ' — NIS ' + maskLastThree(item.nis))))}</span>
                 <span class="text-xs text-slate-500 ml-2">${escapeHtml(item.coach ? 'Pembina: ' + item.coach : item.nip ? 'NIP: ' + maskLastThree(item.nip) : item.nisn ? 'NISN: ' + maskLastThree(item.nisn) : item.date || item.value || '')}</span>
               </div>
               <div class="flex gap-2">
@@ -1192,10 +1476,10 @@
               <textarea id="fmDesc" rows="3" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(item.desc||'')}</textarea>
             </label>
           </div>
-          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-2.5">
+          <div class="p-4 rounded-2xl border border-teal-200 bg-teal-50/40 space-y-2.5">
             <div class="text-xs font-bold text-slate-700">Upload Gambar / Foto Kegiatan (Opsional)</div>
             <div class="flex flex-wrap items-center gap-3">
-              <label class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+              <label class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer">
                 Pilih Foto <input type="file" accept="image/*" onchange="handleGenericImageUpload(event, 'fmProgImg')" class="hidden">
               </label>
               <input id="fmProgImg" value="${escapeAttr(item.image||'')}" placeholder="Atau tempel URL gambar..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
@@ -1210,10 +1494,10 @@
             <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Penulis / Bagian (Opsional)<input id="fmAuthor" value="${escapeAttr(item.author||'Tata Usaha MIN 5')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Isi Pengumuman<textarea id="fmBody" rows="4" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(item.body||'')}</textarea></label>
           </div>
-          <div class="p-4 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-2.5">
+          <div class="p-4 rounded-2xl border border-teal-200 bg-teal-50/40 space-y-2.5">
             <div class="text-xs font-bold text-slate-700">Upload Gambar Sampul Berita (Opsional)</div>
             <div class="flex flex-wrap items-center gap-3">
-              <label class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+              <label class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer">
                 Pilih Foto <input type="file" accept="image/*" onchange="handleGenericImageUpload(event, 'fmNewsImg')" class="hidden">
               </label>
               <input id="fmNewsImg" value="${escapeAttr(item.image||'')}" placeholder="Atau tempel URL gambar..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
@@ -1234,10 +1518,10 @@
               <input id="fmCaption" value="${escapeAttr(item.caption||'')}" placeholder="Contoh: Teacher's Day 2026" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-normal">
             </label>
           </div>
-          <div class="p-5 rounded-2xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+          <div class="p-5 rounded-2xl border border-teal-200 bg-teal-50/40 space-y-3">
             <div id="fmMediaHint" class="text-xs font-bold text-slate-700">Pilih File Foto (JPG / PNG / WEBP) atau URL/Path</div>
             <div class="flex flex-wrap items-center gap-3">
-              <label id="fmFileWrap" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold cursor-pointer">
+              <label id="fmFileWrap" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer">
                 Pilih File <input id="fmFile" type="file" accept="image/*" onchange="handleFormImageUpload(event)" class="hidden">
               </label>
               <input id="fmUrl" oninput="updateGalleryPreview()" value="${escapeAttr(item.url||'guru-hero.jpg')}" placeholder="Masukkan link YouTube atau path file..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
@@ -1258,10 +1542,12 @@
       } else if (arrKey === 'students') {
         fieldsHtml = `
           <div class="grid md:grid-cols-2 gap-4">
-            <label class="text-xs font-bold uppercase text-slate-600">Rombel<input id="fmRombel" value="${escapeAttr(item.rombel||'Kelas 1AX')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
+            <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Nama Siswa<input id="fmName" value="${escapeAttr(item.name||'')}" placeholder="Nama lengkap siswa" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
+            <label class="text-xs font-bold uppercase text-slate-600">Rombel<input id="fmRombel" value="${escapeAttr(item.rombel||'Kelas 1.A')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600">No Urut<input id="fmNo" value="${escapeAttr(item.no||'1')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600">NIS<input id="fmNis" value="${escapeAttr(item.nis||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600">NISN<input id="fmNisn" value="${escapeAttr(item.nisn||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
+            <label class="text-xs font-bold uppercase text-slate-600">Status<input id="fmStatus" value="${escapeAttr(item.status||'Aktif')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
           </div>`;
       } else {
         fieldsHtml = `
@@ -1280,7 +1566,7 @@
           ${fieldsHtml}
           <div class="flex justify-end gap-3 pt-2">
             <button onclick="editingContext=null;renderAdminContent();" class="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold">Batal</button>
-            <button onclick="submitItemForm('${arrKey}', ${isNew ? -1 : editingContext.idx})" class="px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold">+ Simpan &amp; Terbitkan</button>
+            <button onclick="submitItemForm('${arrKey}', ${isNew ? -1 : editingContext.idx})" class="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold">+ Simpan &amp; Terbitkan</button>
           </div>
         </div>`;
       if (arrKey === 'gallery') updateGalleryFormMode();
@@ -1386,11 +1672,12 @@
         next.nrg = (document.getElementById('fmNrg')?.value || '').trim();
         next.npk = (document.getElementById('fmNpk')?.value || '').trim();
       } else if (arrKey === 'students') {
-        next.rombel = (document.getElementById('fmRombel')?.value || '').trim() || 'Kelas 1AX';
+        next.name = (document.getElementById('fmName')?.value || '').trim() || '-';
+        next.rombel = (document.getElementById('fmRombel')?.value || '').trim() || 'Kelas 1.A';
         next.no = (document.getElementById('fmNo')?.value || '').trim() || '1';
-        next.nis = (document.getElementById('fmNis')?.value || '').trim();
-        next.nisn = (document.getElementById('fmNisn')?.value || '').trim();
-        next.status = 'Aktif';
+        next.nis = (document.getElementById('fmNis')?.value || '').trim() || '-';
+        next.nisn = (document.getElementById('fmNisn')?.value || '').trim() || '-';
+        next.status = (document.getElementById('fmStatus')?.value || '').trim() || 'Aktif';
       } else {
         next.value = (document.getElementById('fmValue')?.value || '').trim() || '0';
         next.label = (document.getElementById('fmLabel')?.value || '').trim() || 'Indikator';
@@ -1447,6 +1734,79 @@
       await saveState(false);
       alert('Akun & Privasi tersimpan.');
     }
+    function exportStudentsExcel() {
+      if (typeof XLSX === 'undefined') {
+        alert('Library Excel belum termuat. Pastikan koneksi internet aktif.');
+        return;
+      }
+      const rows = state.students.map((s, i) => ({
+        No: s.no || (i + 1),
+        Rombel: s.rombel || '',
+        'Nama Siswa': s.name || '-',
+        NIS: s.nis || '-',
+        NISN: s.nisn || '-',
+        Status: s.status || 'Aktif'
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Data Siswa');
+      XLSX.writeFile(wb, 'data-siswa-min5-pessel.xlsx');
+    }
+
+    async function importStudentsExcel(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      if (typeof XLSX === 'undefined') {
+        alert('Library Excel belum termuat. Pastikan koneksi internet aktif.');
+        ev.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const wb = XLSX.read(data, { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const json = XLSX.utils.sheet_to_json(ws, { defval: '' });
+          if (!json.length) {
+            alert('File kosong atau format tidak terbaca.');
+            return;
+          }
+          const parsed = json.map((r, i) => {
+            const get = (...keys) => {
+              for (const k of keys) {
+                for (const rk of Object.keys(r)) {
+                  if (rk.trim().toLowerCase() === k.toLowerCase()) return String(r[rk] ?? '').trim();
+                }
+              }
+              return '';
+            };
+            let rombel = get('ROMBEL', 'Rombel', 'Kelas') || 'Kelas 1.A';
+            if (rombel && !rombel.toLowerCase().startsWith('kelas')) rombel = 'Kelas ' + rombel;
+            const no = get('NO', 'No', 'No Urut') || String(i + 1);
+            const name = get('Nama Siswa', 'Nama', 'NAME') || '-';
+            const nis = get('NIS', 'nis') || '-';
+            const nisn = get('NISN', 'nisn') || '-';
+            const status = get('Status', 'STATUS') || 'Aktif';
+            return { id: 'st_' + (i + 1) + '_' + Date.now(), no, rombel, name, nis, nisn, status };
+          });
+          if (!confirm(`Ditemukan ${parsed.length} data siswa. Ganti seluruh data siswa saat ini dengan data dari file?`)) return;
+          state.students = parsed;
+          const statSiswa = state.stats.find(st => String(st.label || '').toLowerCase().includes('peserta didik'));
+          if (statSiswa) statSiswa.value = String(parsed.length);
+          await saveState(true);
+          renderAdminTabs();
+          alert(`Berhasil mengimpor ${parsed.length} data siswa.`);
+        } catch (err) {
+          console.error(err);
+          alert('Gagal membaca file Excel/CSV: ' + err.message);
+        } finally {
+          ev.target.value = '';
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
     function exportJson() {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
