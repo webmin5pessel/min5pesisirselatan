@@ -965,18 +965,20 @@
           </tr>
         `).join('') || `<tr><td colspan="8" class="py-8 text-center text-slate-500">Tidak ada data guru.</td></tr>`;
       } else {
-        document.getElementById('dirThead').innerHTML = `<tr><th class="py-3.5 px-4">No</th><th class="py-3.5 px-4">Rombel</th><th class="py-3.5 px-4">NIS</th><th class="py-3.5 px-4">NISN</th><th class="py-3.5 px-4">Status</th></tr>`;
-        const rows = state.students.filter(s => (!f || s.rombel === f) && (!q || JSON.stringify(s).toLowerCase().includes(q)));
+        document.getElementById('dirThead').innerHTML =
+          `<tr><th class="py-3.5 px-4">No</th><th class="py-3.5 px-4">Rombel</th><th class="py-3.5 px-4">Nama Siswa</th><th class="py-3.5 px-4">NIS</th><th class="py-3.5 px-4">NISN</th><th class="py-3.5 px-4">Status</th></tr>`;
+        const rows = state.students.filter(s => (!f || s.rombel === f) && (!q || [s.no, s.rombel, s.name, s.nis, s.nisn, s.status].join(' ').toLowerCase().includes(q)));
         document.getElementById('dirCountBadge').textContent = `Menampilkan ${rows.length} dari ${state.students.length} data`;
         document.getElementById('dirTbody').innerHTML = rows.map((s, i) => `
           <tr class="hover:bg-emerald-50/40">
-            <td class="py-3 px-4">${i + 1}</td>
+            <td class="py-3 px-4">${escapeHtml(s.no || (i + 1))}</td>
             <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(s.rombel)}</td>
+            <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(s.name || '-')}</td>
             <td class="py-3 px-4 font-mono text-xs">${escapeHtml(mask ? maskLastThree(s.nis) : s.nis)}</td>
             <td class="py-3 px-4 font-mono text-xs">${escapeHtml(mask ? maskLastThree(s.nisn) : s.nisn)}</td>
-            <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">${escapeHtml(s.status)}</span></td>
+            <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">${escapeHtml(s.status || 'Aktif')}</span></td>
           </tr>
-        `).join('') || `<tr><td colspan="5" class="py-8 text-center text-slate-500">Tidak ada data siswa.</td></tr>`;
+        `).join('') || `<tr><td colspan="6" class="py-8 text-center text-slate-500">Tidak ada data siswa.</td></tr>`;
       }
     }
 
