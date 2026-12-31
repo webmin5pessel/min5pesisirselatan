@@ -281,7 +281,7 @@
     </div>
   </div>
 
-  <!-- MODAL DETAIL PROGRAM (PENGUNJUNG) -->
+  <!-- MODAL DETAIL PROGRAM -->
   <div id="programDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
     <div class="max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 my-6">
       <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between gap-3">
@@ -321,7 +321,7 @@
     </div>
   </div>
 
-  <!-- MODAL DETAIL BERITA (PENGUNJUNG) -->
+  <!-- MODAL DETAIL BERITA -->
   <div id="newsDetailModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-4 flex items-center justify-center overflow-y-auto">
     <div class="max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200 my-6">
       <div class="px-6 py-4 bg-emerald-800 text-white flex items-center justify-between gap-3">
@@ -361,12 +361,12 @@
     const STORAGE_KEY = 'min5_pessel_portal_final_v2';
     const AUTH_KEY = 'min5_pessel_admin_auth_final_v2';
     const PPDB_FORM_PERMANENT = 'https://docs.google.com/forms/d/e/1FAIpQLSe1c0xfzoU2alpzcVnBIVQE5ZClqQdlzJG0DTBcw36h7Agm_g/viewform';
+    const MAX_INLINE_IMAGE_BYTES = 220 * 1024;
 
-    // Konfigurasi default Cloud Sync (isi URL /exec Google Apps Script & Token jika sudah deploy)
     const CLOUD_CONFIG_DEFAULT = {
-      provider: 'apps_script', // 'apps_script' atau 'jsonbin'
+      provider: 'apps_script',
       endpointUrl: '',
-      apiKey: '' // Untuk apps_script: isi dengan ADMIN_TOKEN
+      apiKey: ''
     };
 
     const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -509,42 +509,10 @@
         { id: 's4', value: '6+', label: 'Program & Ekstrakurikuler', linkText: '', target: '#program' }
       ],
       programs: [
-        {
-          id: 'p1',
-          title: 'Tahfidz & Ibadah',
-          desc: 'Pembiasaan shalat dhuha, hafalan surat pendek Juz 30, serta pembinaan adab Islami dalam keseharian siswa.',
-          activityDate: '2026-12-01',
-          coach: 'Erna Yulita, S.Ag',
-          staff: 'Seluruh Guru PAI & Wali Kelas',
-          image: ''
-        },
-        {
-          id: 'p2',
-          title: 'Pramuka Penggalang',
-          desc: 'Gugus Depan 02.077 – 02.078 yang melatih kemandirian, disiplin PBB, pioneering, sandi, dan kerja sama tim.',
-          activityDate: '2026-12-05',
-          coach: 'Sugihartati, S.Pd.I',
-          staff: 'Yuli Andri Malta, Rhio Arnaldo, S.Pd',
-          image: ''
-        },
-        {
-          id: 'p3',
-          title: 'Seni, Musik & Budaya',
-          desc: 'Pengembangan bakat seni suara, pianika, drumband/lira, serta kreativitas drama dan film pendek bertema ramah anak.',
-          activityDate: '2026-12-10',
-          coach: 'Cici Afriyeni, S.Pd',
-          staff: 'Tifa Wilma Putri, S.Pd',
-          image: ''
-        },
-        {
-          id: 'p4',
-          title: 'Literasi & Olimpiade',
-          desc: 'Bimbingan intensif literasi, numerasi, dan persiapan kompetisi seperti Olimpiade Madrasah Indonesia (OMI).',
-          activityDate: '2026-12-12',
-          coach: 'Fitri Susilawati, S.Pd',
-          staff: 'Wirdawati, A.Ma, Nurfazira, S.Pd',
-          image: ''
-        }
+        { id: 'p1', title: 'Tahfidz & Ibadah', desc: 'Pembiasaan shalat dhuha, hafalan surat pendek Juz 30, serta pembinaan adab Islami dalam keseharian siswa.', activityDate: '2026-12-01', coach: 'Erna Yulita, S.Ag', staff: 'Seluruh Guru PAI & Wali Kelas', image: '' },
+        { id: 'p2', title: 'Pramuka Penggalang', desc: 'Gugus Depan 02.077 – 02.078 yang melatih kemandirian, disiplin PBB, pioneering, sandi, dan kerja sama tim.', activityDate: '2026-12-05', coach: 'Sugihartati, S.Pd.I', staff: 'Yuli Andri Malta, Rhio Arnaldo, S.Pd', image: '' },
+        { id: 'p3', title: 'Seni, Musik & Budaya', desc: 'Pengembangan bakat seni suara, pianika, drumband/lira, serta kreativitas drama dan film pendek bertema ramah anak.', activityDate: '2026-12-10', coach: 'Cici Afriyeni, S.Pd', staff: 'Tifa Wilma Putri, S.Pd', image: '' },
+        { id: 'p4', title: 'Literasi & Olimpiade', desc: 'Bimbingan intensif literasi, numerasi, dan persiapan kompetisi seperti Olimpiade Madrasah Indonesia (OMI).', activityDate: '2026-12-12', coach: 'Fitri Susilawati, S.Pd', staff: 'Wirdawati, A.Ma, Nurfazira, S.Pd', image: '' }
       ],
       teachers: EXCEL_TEACHERS,
       students: ALL_STUDENTS,
@@ -568,18 +536,21 @@
     let activeNewsIdx = -1;
 
     function normalizeState(p) {
+      const src = (p && typeof p === 'object') ? p : {};
       return {
-        ...DEFAULT_DATA, ...p,
-        school: { ...DEFAULT_DATA.school, ...(p.school || {}), ppdbUrl: PPDB_FORM_PERMANENT },
-        cloud: { ...DEFAULT_DATA.cloud, ...(p.cloud || {}) },
-        teachers: Array.isArray(p.teachers) && p.teachers.length ? p.teachers : EXCEL_TEACHERS,
-        students: Array.isArray(p.students) && p.students.length ? p.students : ALL_STUDENTS,
-        programs: Array.isArray(p.programs) && p.programs.length ? p.programs.map(pr => ({
+        ...DEFAULT_DATA,
+        ...src,
+        school: { ...DEFAULT_DATA.school, ...(src.school || {}), ppdbUrl: PPDB_FORM_PERMANENT },
+        cloud: { ...DEFAULT_DATA.cloud, ...(src.cloud || {}) },
+        teachers: Array.isArray(src.teachers) && src.teachers.length ? src.teachers : EXCEL_TEACHERS,
+        students: Array.isArray(src.students) && src.students.length ? src.students : ALL_STUDENTS,
+        programs: Array.isArray(src.programs) && src.programs.length ? src.programs.map(pr => ({
           activityDate: '', coach: '', staff: '', image: '', ...pr
         })) : DEFAULT_DATA.programs,
-        news: Array.isArray(p.news) ? p.news.map(n => ({
+        news: Array.isArray(src.news) ? src.news.map(n => ({
           author: '', image: '', ...n
-        })) : DEFAULT_DATA.news
+        })) : DEFAULT_DATA.news,
+        gallery: Array.isArray(src.gallery) ? src.gallery : DEFAULT_DATA.gallery
       };
     }
 
@@ -588,7 +559,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_DATA);
         return normalizeState(JSON.parse(raw));
-      } catch { return structuredClone(DEFAULT_DATA); }
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
     }
 
     function setSyncFooter(text, ok = true) {
@@ -598,38 +571,63 @@
       el.className = ok ? 'text-emerald-400 font-semibold' : 'text-amber-300';
     }
 
-    function saveState(syncToCloud = true) {
-      state.updatedAt = Date.now();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
-      if (syncToCloud) pushCloudState(false);
+    function saveLocalOnly(obj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+        return true;
+      } catch (err) {
+        console.warn('localStorage penuh / gagal:', err);
+        return false;
+      }
     }
 
-    function getCloudHeaders() {
-      const c = state.cloud || {};
-      if (c.provider === 'jsonbin') {
-        const h = { 'Content-Type': 'application/json' };
-        if (c.apiKey) h['X-Master-Key'] = c.apiKey.trim();
-        return h;
+    async function saveState(syncToCloud = true) {
+      state.updatedAt = Date.now();
+      const savedLocal = saveLocalOnly(state);
+      renderAll();
+      if (!savedLocal) {
+        setSyncFooter('Peringatan: Penyimpanan lokal penuh (kurangi ukuran foto)', false);
       }
-      // Untuk Google Apps Script gunakan text/plain agar bebas blokir preflight CORS
-      return { 'Content-Type': 'text/plain;charset=utf-8' };
+      if (syncToCloud) {
+        await pushCloudState(false);
+      }
+    }
+
+    function buildCloudPayload() {
+      const { creds, ...publicState } = state;
+      return {
+        ...publicState,
+        updatedAt: state.updatedAt || Date.now()
+      };
     }
 
     async function pullCloudState(showAlert = false) {
       const c = state.cloud || {};
       const url = (c.endpointUrl || '').trim();
-      if (!url) { setSyncFooter('Mode Lokal (Atur Endpoint di Panel Admin → Sinkron Online)', false); return; }
+      if (!url) {
+        setSyncFooter('Mode Lokal (Atur Endpoint di Panel Admin → Sinkron Online)', false);
+        return;
+      }
       try {
         const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}t=${Date.now()}`, {
+        const getUrl = c.provider === 'apps_script'
+          ? `${url}${sep}action=get_state&_ts=${Date.now()}`
+          : `${url}${sep}t=${Date.now()}`;
+        const res = await fetch(getUrl, {
           method: 'GET',
+          redirect: 'follow',
           headers: c.provider === 'jsonbin' && c.apiKey ? { 'X-Master-Key': c.apiKey.trim() } : {},
           cache: 'no-store'
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const json = await res.json();
-        const remote = json.record || json.data || null;
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch {
+          throw new Error('Respons GET bukan JSON valid (cek akses Deployment GAS: Anyone)');
+        }
+        const remote = json.record || json.data || json.state || null;
         if (remote && (Array.isArray(remote.news) || Array.isArray(remote.programs) || Array.isArray(remote.gallery))) {
           const remoteTs = Number(remote.updatedAt || json.updatedAt || 0);
           if (showAlert || remoteTs === 0 || remoteTs >= Number(state.updatedAt || 0)) {
@@ -639,7 +637,7 @@
             state.cloud = { ...localCloud, ...(remote.cloud || {}), apiKey: localCloud.apiKey || '' };
             state.creds = localCreds;
             state.updatedAt = remoteTs || Date.now();
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            saveLocalOnly(state);
             renderAll();
           }
           setSyncFooter('Online Real-Time • ' + new Date().toLocaleTimeString('id-ID'), true);
@@ -656,25 +654,63 @@
     async function pushCloudState(showAlert = false) {
       const c = state.cloud || {};
       const url = (c.endpointUrl || '').trim();
-      if (!url) { setSyncFooter('Mode Lokal (Simpan di browser ini saja)', false); return; }
+      if (!url) {
+        setSyncFooter('Mode Lokal (Simpan di browser ini saja)', false);
+        return false;
+      }
       setSyncFooter('Menyimpan ke Cloud...', false);
       try {
-        const cleanData = { ...state, creds: undefined };
+        const cleanData = buildCloudPayload();
         const isGas = c.provider === 'apps_script';
-        const bodyObj = isGas ? { token: (c.apiKey || '').trim(), data: cleanData } : cleanData;
+        const bodyObj = isGas
+          ? {
+              action: 'save_state',
+              token: (c.apiKey || '').trim(),
+              updatedAt: cleanData.updatedAt,
+              data: cleanData,
+              state: cleanData
+            }
+          : cleanData;
+
+        const headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+        if (!isGas && c.apiKey) headers['X-Master-Key'] = c.apiKey.trim();
+
         const res = await fetch(url, {
           method: isGas ? 'POST' : 'PUT',
-          headers: getCloudHeaders(),
+          headers,
+          redirect: 'follow',
           body: JSON.stringify(bodyObj)
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const resp = await res.json().catch(() => ({}));
-        if (resp && resp.ok === false) throw new Error(resp.error || 'Ditolak server');
+
+        const rawText = await res.text();
+        let resp = {};
+        try {
+          resp = JSON.parse(rawText);
+        } catch {
+          throw new Error('Respons POST bukan JSON valid (cek deployment GAS)');
+        }
+        if (resp && (resp.ok === false || resp.error)) {
+          throw new Error(resp.error || 'Ditolak server');
+        }
+
+        if (isGas) {
+          const sep = url.includes('?') ? '&' : '?';
+          await fetch(`${url}${sep}action=get_state&_ts=${Date.now()}`, {
+            method: 'GET',
+            redirect: 'follow',
+            cache: 'no-store'
+          }).catch(() => {});
+        }
+
         setSyncFooter('Tersinkron Online • ' + new Date().toLocaleTimeString('id-ID'), true);
         if (showAlert) alert('Perubahan berhasil diterbitkan ke Online!');
+        return true;
       } catch (err) {
+        console.error('pushCloudState gagal:', err);
         setSyncFooter('Gagal kirim Cloud (' + err.message + ')', false);
-        if (showAlert) alert('Gagal kirim Cloud: ' + err.message);
+        if (showAlert) alert('Gagal kirim Cloud: ' + err.message + '\n\nData tetap aman tersimpan di browser ini.');
+        return false;
       }
     }
 
@@ -733,7 +769,7 @@
       document.getElementById('contactEmail').textContent = s.email || 'web-min5pessel@gmail.com';
 
       document.getElementById('statsGrid').innerHTML = state.stats.map(st => `
-        <a href="${st.target || '#beranda'}" class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:-translate-y-0.5 transition block">
+        <a href="${escapeAttr(st.target || '#beranda')}" class="bg-white rounded-2xl p-6 shadow-md border border-slate-200 hover:-translate-y-0.5 transition block">
           <div class="text-3xl font-extrabold text-slate-900">${escapeHtml(st.value)}</div>
           <div class="text-sm text-slate-600 mt-1">${escapeHtml(st.label)}</div>
           ${st.linkText ? `<div class="text-xs font-bold text-emerald-700 mt-2">${escapeHtml(st.linkText)}</div>` : ''}
@@ -743,7 +779,7 @@
       document.getElementById('programGrid').innerHTML = state.programs.map((pr, idx) => `
         <button type="button" onclick="openProgramDetail(${idx})" class="text-left p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-emerald-400 hover:shadow-md transition flex flex-col justify-between space-y-3 group">
           <div class="space-y-2.5 w-full">
-            ${pr.image ? `<img src="${escapeAttr(pr.image)}" alt="${escapeAttr(pr.title)}" class="w-full h-36 object-cover rounded-xl border border-slate-200">` : ''}
+            ${pr.image ? `<img id="progImg_${idx}" alt="${escapeAttr(pr.title)}" class="w-full h-36 object-cover rounded-xl border border-slate-200">` : ''}
             <h3 class="font-bold text-lg text-emerald-950 group-hover:text-emerald-700 transition">${escapeHtml(pr.title)}</h3>
             <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">${escapeHtml(pr.desc)}</p>
           </div>
@@ -753,6 +789,9 @@
           </div>
         </button>
       `).join('');
+      state.programs.forEach((pr, idx) => {
+        if (pr.image) applySmartImage(document.getElementById('progImg_' + idx), pr.image);
+      });
 
       document.getElementById('countGuru').textContent = state.teachers.length;
       document.getElementById('countSiswa').textContent = state.students.length;
@@ -761,7 +800,7 @@
       document.getElementById('beritaGrid').innerHTML = state.news.map((n, idx) => `
         <article class="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-4 hover:shadow-md transition">
           <div class="space-y-2.5">
-            ${n.image ? `<img src="${escapeAttr(n.image)}" alt="${escapeAttr(n.title)}" class="w-full h-40 object-cover rounded-xl border border-slate-200">` : ''}
+            ${n.image ? `<img id="newsImg_${idx}" alt="${escapeAttr(n.title)}" class="w-full h-40 object-cover rounded-xl border border-slate-200">` : ''}
             <div class="flex items-center justify-between text-xs">
               <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">${escapeHtml(n.tag)}</span>
               <span class="text-slate-500">${escapeHtml(formatDateIndo(n.date))}</span>
@@ -772,6 +811,9 @@
           <button onclick="openNewsDetail(${idx})" class="text-left text-sm font-bold text-emerald-700 hover:underline">Baca Selengkapnya →</button>
         </article>
       `).join('');
+      state.news.forEach((n, idx) => {
+        if (n.image) applySmartImage(document.getElementById('newsImg_' + idx), n.image);
+      });
 
       const galBox = document.getElementById('galeriGrid');
       galBox.innerHTML = state.gallery.map((g, i) => {
@@ -795,9 +837,8 @@
         if (isLocalVideo) {
           return `
             <figure class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 relative group">
-              <div onclick="openVideoModal(${JSON.stringify(g.url)}, ${JSON.stringify(g.caption)}, false)" class="relative cursor-pointer overflow-hidden bg-slate-950">
-                <video src="${escapeAttr(g.url)}" class="w-full h-60 object-cover" muted playsinline></video>
-                <div class="absolute inset-0 bg-slate-950/35 flex items-center justify-center">
+              <div id="galVidWrap_${i}" class="relative cursor-pointer overflow-hidden bg-slate-950">
+                <div class="absolute inset-0 bg-slate-950/35 flex items-center justify-center z-10">
                   <span class="w-14 h-14 rounded-full bg-emerald-600/95 text-white flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition">▶</span>
                 </div>
               </div>
@@ -812,6 +853,20 @@
       }).join('');
       state.gallery.forEach((g, i) => {
         const ytId = getYouTubeId(g.url);
+        const isLocalVideo = !ytId && (String(g.mediaType || '').includes('Video pendek') || String(g.url || '').startsWith('data:video/'));
+        if (isLocalVideo) {
+          const wrap = document.getElementById('galVidWrap_' + i);
+          if (wrap) {
+            const vid = document.createElement('video');
+            vid.src = g.url;
+            vid.className = 'w-full h-60 object-cover';
+            vid.muted = true;
+            vid.playsInline = true;
+            wrap.prepend(vid);
+            wrap.onclick = () => openVideoModal(g.url, g.caption, false);
+          }
+          return;
+        }
         const imgEl = document.getElementById('galImg_' + i);
         if (!imgEl) return;
         const thumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : g.url;
@@ -819,7 +874,6 @@
       });
     }
 
-    // DETAIL PROGRAM MODAL
     function openProgramDetail(idx) {
       const pr = state.programs[idx];
       if (!pr) return;
@@ -831,7 +885,7 @@
       document.getElementById('pdDesc').textContent = pr.desc || '-';
       const imgWrap = document.getElementById('pdImageWrap');
       if (pr.image) {
-        document.getElementById('pdImage').src = pr.image;
+        applySmartImage(document.getElementById('pdImage'), pr.image);
         imgWrap.classList.remove('hidden');
       } else {
         imgWrap.classList.add('hidden');
@@ -847,7 +901,6 @@
       openAdminModal();
     }
 
-    // DETAIL BERITA MODAL
     function openNewsDetail(idx) {
       const n = state.news[idx];
       if (!n) return;
@@ -859,7 +912,7 @@
       document.getElementById('ndBody').textContent = n.body || '';
       const imgWrap = document.getElementById('ndImageWrap');
       if (n.image) {
-        document.getElementById('ndImage').src = n.image;
+        applySmartImage(document.getElementById('ndImage'), n.image);
         imgWrap.classList.remove('hidden');
       } else {
         imgWrap.classList.add('hidden');
@@ -982,13 +1035,23 @@
       reader.onload = () => {
         const img = new Image();
         img.onload = () => {
-          const maxW = 900;
-          const scale = Math.min(1, maxW / img.width);
+          let maxW = 720;
+          let quality = 0.72;
+          let scale = Math.min(1, maxW / img.width);
           const canvas = document.createElement('canvas');
-          canvas.width = Math.round(img.width * scale);
-          canvas.height = Math.round(img.height * scale);
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          cb(canvas.toDataURL('image/jpeg', 0.8));
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          let dataUrl = canvas.toDataURL('image/jpeg', quality);
+          if (dataUrl.length > MAX_INLINE_IMAGE_BYTES * 1.37) {
+            scale = Math.min(scale, 540 / img.width);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+          }
+          cb(dataUrl);
         };
         img.src = reader.result;
       };
@@ -1135,13 +1198,12 @@
               </label>
               <input id="fmProgImg" value="${escapeAttr(item.image||'')}" placeholder="Atau tempel URL gambar..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
             </div>
-            ${item.image ? `<img src="${escapeAttr(item.image)}" class="max-h-36 rounded-xl border border-slate-200 object-cover">` : ''}
           </div>`;
       } else if (arrKey === 'news') {
         fieldsHtml = `
           <div class="grid md:grid-cols-2 gap-4">
             <label class="text-xs font-bold uppercase text-slate-600">Kategori<input id="fmTag" value="${escapeAttr(item.tag||'Pengumuman')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
-            <label class="text-xs font-bold uppercase text-slate-600">Tanggal Publikasi<input id="fmDate" type="date" value="${escapeAttr(item.date||'2026-12-29')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
+            <label class="text-xs font-bold uppercase text-slate-600">Tanggal Publikasi<input id="fmDate" type="date" value="${escapeAttr(item.date||'2026-12-31')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Judul Berita / Pengumuman<input id="fmTitle" value="${escapeAttr(item.title||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Penulis / Bagian (Opsional)<input id="fmAuthor" value="${escapeAttr(item.author||'Tata Usaha MIN 5')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Isi Pengumuman<textarea id="fmBody" rows="4" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(item.body||'')}</textarea></label>
@@ -1154,7 +1216,6 @@
               </label>
               <input id="fmNewsImg" value="${escapeAttr(item.image||'')}" placeholder="Atau tempel URL gambar..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
             </div>
-            ${item.image ? `<img src="${escapeAttr(item.image)}" class="max-h-36 rounded-xl border border-slate-200 object-cover">` : ''}
           </div>`;
       } else if (arrKey === 'gallery') {
         const curType = item.mediaType || 'Foto Kegiatan';
@@ -1259,14 +1320,20 @@
       if (!box || !urlEl) return;
       const val = urlEl.value.trim();
       const ytId = getYouTubeId(val);
+      box.innerHTML = '';
       if (ytId) {
         box.innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-900 max-w-xs relative"><img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" class="w-full h-40 object-cover"><span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">Thumbnail YouTube Siap</span></div>`;
       } else if (val.startsWith('data:video/')) {
-        box.innerHTML = `<video src="${val}" controls class="rounded-xl border border-slate-200 max-w-xs max-h-40"></video>`;
+        const vid = document.createElement('video');
+        vid.src = val;
+        vid.controls = true;
+        vid.className = 'rounded-xl border border-slate-200 max-w-xs max-h-40';
+        box.appendChild(vid);
       } else if (val) {
-        box.innerHTML = `<img src="${escapeAttr(val)}" onerror="this.style.display='none'" class="rounded-xl border border-slate-200 max-w-xs max-h-40 object-cover">`;
-      } else {
-        box.innerHTML = '';
+        const img = document.createElement('img');
+        img.className = 'rounded-xl border border-slate-200 max-w-xs max-h-40 object-cover';
+        applySmartImage(img, val);
+        box.appendChild(img);
       }
     }
 
@@ -1287,69 +1354,130 @@
       compressImageFile(file, dataUrl => { fmUrl.value = dataUrl; updateGalleryPreview(); });
     }
 
-    function submitItemForm(arrKey, idx) {
+    async function submitItemForm(arrKey, idx) {
       const prev = idx >= 0 ? state[arrKey][idx] : { id: 'id_' + Date.now() };
       let next = { ...prev };
       if (arrKey === 'programs') {
-        next.title = fmTitle.value.trim() || 'Program Baru';
-        next.activityDate = fmActDate.value.trim();
-        next.coach = fmCoach.value.trim();
-        next.staff = fmStaff.value.trim();
-        next.desc = fmDesc.value.trim();
-        next.image = fmProgImg.value.trim();
+        next.title = (document.getElementById('fmTitle')?.value || '').trim() || 'Program Baru';
+        next.activityDate = (document.getElementById('fmActDate')?.value || '').trim();
+        next.coach = (document.getElementById('fmCoach')?.value || '').trim();
+        next.staff = (document.getElementById('fmStaff')?.value || '').trim();
+        next.desc = (document.getElementById('fmDesc')?.value || '').trim();
+        next.image = (document.getElementById('fmProgImg')?.value || '').trim();
       } else if (arrKey === 'news') {
-        next.tag = fmTag.value.trim() || 'Pengumuman';
-        next.date = fmDate.value.trim() || new Date().toISOString().slice(0, 10);
-        next.title = fmTitle.value.trim() || 'Berita Madrasah';
-        next.author = fmAuthor.value.trim();
-        next.body = fmBody.value.trim();
-        next.image = fmNewsImg.value.trim();
+        next.tag = (document.getElementById('fmTag')?.value || '').trim() || 'Pengumuman';
+        next.date = (document.getElementById('fmDate')?.value || '').trim() || new Date().toISOString().slice(0, 10);
+        next.title = (document.getElementById('fmTitle')?.value || '').trim() || 'Berita Madrasah';
+        next.author = (document.getElementById('fmAuthor')?.value || '').trim();
+        next.body = (document.getElementById('fmBody')?.value || '').trim();
+        next.image = (document.getElementById('fmNewsImg')?.value || '').trim();
       } else if (arrKey === 'gallery') {
-        next.mediaType = fmMediaType.value; next.caption = fmCaption.value.trim() || 'Dokumentasi Madrasah'; next.url = fmUrl.value.trim() || 'guru-hero.jpg';
+        next.mediaType = document.getElementById('fmMediaType')?.value || 'Foto Kegiatan';
+        next.caption = (document.getElementById('fmCaption')?.value || '').trim() || 'Dokumentasi Madrasah';
+        next.url = (document.getElementById('fmUrl')?.value || '').trim() || 'guru-hero.jpg';
       } else if (arrKey === 'teachers') {
-        next.name = fmName.value.trim() || 'Guru Baru'; next.status = fmStatus.value.trim() || 'PNS'; next.rank = fmRank.value.trim() || 'III.A';
-        next.nip = fmNip.value.trim(); next.nuptk = fmNuptk.value.trim(); next.nrg = fmNrg.value.trim(); next.npk = fmNpk.value.trim();
+        next.name = (document.getElementById('fmName')?.value || '').trim() || 'Guru Baru';
+        next.status = (document.getElementById('fmStatus')?.value || '').trim() || 'PNS';
+        next.rank = (document.getElementById('fmRank')?.value || '').trim() || 'III.A';
+        next.nip = (document.getElementById('fmNip')?.value || '').trim();
+        next.nuptk = (document.getElementById('fmNuptk')?.value || '').trim();
+        next.nrg = (document.getElementById('fmNrg')?.value || '').trim();
+        next.npk = (document.getElementById('fmNpk')?.value || '').trim();
       } else if (arrKey === 'students') {
-        next.rombel = fmRombel.value.trim() || 'Kelas 1AX'; next.no = fmNo.value.trim() || '1'; next.nis = fmNis.value.trim(); next.nisn = fmNisn.value.trim(); next.status = 'Aktif';
+        next.rombel = (document.getElementById('fmRombel')?.value || '').trim() || 'Kelas 1AX';
+        next.no = (document.getElementById('fmNo')?.value || '').trim() || '1';
+        next.nis = (document.getElementById('fmNis')?.value || '').trim();
+        next.nisn = (document.getElementById('fmNisn')?.value || '').trim();
+        next.status = 'Aktif';
       } else {
-        next.value = fmValue.value.trim() || '0'; next.label = fmLabel.value.trim() || 'Indikator';
+        next.value = (document.getElementById('fmValue')?.value || '').trim() || '0';
+        next.label = (document.getElementById('fmLabel')?.value || '').trim() || 'Indikator';
       }
-      if (idx >= 0) state[arrKey][idx] = next; else state[arrKey].unshift(next);
-      editingContext = null; saveState(true); renderAdminContent();
+
+      if (idx >= 0) state[arrKey][idx] = next;
+      else state[arrKey].unshift(next);
+
+      editingContext = null;
+      await saveState(true);
+      renderAdminContent();
     }
 
-    function deleteItem(arrKey, idx) { if (!confirm('Hapus data ini?')) return; state[arrKey].splice(idx, 1); saveState(true); renderAdminContent(); }
-    function saveProfilAdmin() {
-      state.school.heroTitle = fHeroTitle.value; state.school.heroPhoto = fHeroPhoto.value; state.school.kepsekName = fKepsekName.value;
-      state.school.kepsekNip = fKepsekNip.value; state.school.kepsekPhoto = fKepsekPhoto.value;
-      state.school.sambutanParagraphs = fSambutan.value.split('\n').map(x => x.trim()).filter(Boolean);
-      state.school.visi = fVisi.value; state.school.misi = fMisi.value; saveState(true); alert('Profil tersimpan.');
+    async function deleteItem(arrKey, idx) {
+      if (!confirm('Hapus data ini?')) return;
+      state[arrKey].splice(idx, 1);
+      await saveState(true);
+      renderAdminContent();
     }
-    function savePpdbAdmin() {
+    async function saveProfilAdmin() {
+      state.school.heroTitle = fHeroTitle.value;
+      state.school.heroPhoto = fHeroPhoto.value;
+      state.school.kepsekName = fKepsekName.value;
+      state.school.kepsekNip = fKepsekNip.value;
+      state.school.kepsekPhoto = fKepsekPhoto.value;
+      state.school.sambutanParagraphs = fSambutan.value.split('\n').map(x => x.trim()).filter(Boolean);
+      state.school.visi = fVisi.value;
+      state.school.misi = fMisi.value;
+      await saveState(true);
+      alert('Profil tersimpan.');
+    }
+    async function savePpdbAdmin() {
       state.school.ppdbUrl = PPDB_FORM_PERMANENT;
       state.school.waNumber = fWa.value;
       state.school.address = fAddr.value;
       state.school.email = fEmail.value;
       state.school.ppdbNote = fPpdbNote.value;
-      saveState(true); alert('PPDB & Kontak tersimpan.');
+      await saveState(true);
+      alert('PPDB & Kontak tersimpan.');
     }
-    function saveCloudConfig() {
+    async function saveCloudConfig() {
       state.cloud = {
         provider: fCloudProvider.value,
         endpointUrl: fCloudUrl.value.trim(),
         apiKey: fCloudKey.value.trim()
       };
-      saveState(true);
+      await saveState(true);
       alert('Konfigurasi Cloud Sync tersimpan.');
     }
-    function saveSecurityAdmin() { state.maskSensitivePublic = fMaskPub.checked; state.creds.user = fUser.value.trim() || 'admin'; state.creds.pass = fPass.value || 'min5pessel2026'; saveState(false); alert('Akun & Privasi tersimpan.'); }
-    function exportJson() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'backup-min5-pessel-2026.json'; a.click(); }
-    function importJson(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { state = normalizeState(JSON.parse(r.result)); saveState(true); renderAdminContent(); } catch { alert('JSON tidak valid.'); } }; r.readAsText(f); }
-    function resetDefaultData() { if (!confirm('Reset data ke awal?')) return; localStorage.removeItem(STORAGE_KEY); state = structuredClone(DEFAULT_DATA); saveState(false); renderAdminContent(); }
-    function escapeHtml(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+    async function saveSecurityAdmin() {
+      state.maskSensitivePublic = fMaskPub.checked;
+      state.creds.user = fUser.value.trim() || 'admin';
+      state.creds.pass = fPass.value || 'min5pessel2026';
+      await saveState(false);
+      alert('Akun & Privasi tersimpan.');
+    }
+    function exportJson() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'backup-min5-pessel-2026.json';
+      a.click();
+    }
+    async function importJson(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        try {
+          state = normalizeState(JSON.parse(r.result));
+          await saveState(true);
+          renderAdminContent();
+        } catch {
+          alert('JSON tidak valid.');
+        }
+      };
+      r.readAsText(f);
+    }
+    async function resetDefaultData() {
+      if (!confirm('Reset data ke awal?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_DATA);
+      await saveState(false);
+      renderAdminContent();
+    }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
     function escapeAttr(str) { return escapeHtml(str); }
 
-    // AUTO-PULL REAL-TIME: saat halaman aktif kembali & interval 45 detik
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) pullCloudState(false);
     });
