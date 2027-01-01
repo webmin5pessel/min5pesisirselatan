@@ -750,8 +750,15 @@
     ];
 
     const ALL_STUDENTS = EXCEL_STUDENTS_ALL.map((r, i) => ({
-      id: 'st_' + (i + 1), no: r[0], rombel: r[1], name: r[2], nis: r[3], nisn: r[4], status: r[5] || 'Aktif'
-    }));
+  id: 'st_' + (i + 1),
+  no: r[0],
+  rombel: r[1],
+  name: r[2],
+  nama: r[2],
+  nis: r[3],
+  nisn: r[4],
+  status: r[5] || 'Aktif'
+}));
 
     const DEFAULT_DATA = {
       creds: { user: 'admin', pass: 'min5pessel2026' },
