@@ -241,7 +241,7 @@
       </div>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-wrap justify-between text-xs text-slate-500 gap-2">
-      <span>© <span id="footerYear">2026</span> MIN 5 Pesisir Selatan. Seluruh hak cipta dilindungi.</span>
+      <span>© <span id="footerYear">2027</span> MIN 5 Pesisir Selatan. Seluruh hak cipta dilindungi.</span>
       <span id="syncStatusFooter">Mode Lokal</span>
     </div>
   </footer>
@@ -367,8 +367,8 @@
 
     const CLOUD_CONFIG_DEFAULT = {
       provider: 'apps_script',
-      endpointUrl: '',
-      apiKey: ''
+      endpointUrl: 'https://script.google.com/macros/s/AKfycbyZWCKp64JAXD6CI3lCwSZ3RTEGdKJsfLf9xImfqSHwtjUqwa_USGvPrfbfMPoXB3Rr/exec',
+      apiKey: 'MIN5_PESSEL_2026_TOKEN'
     };
 
     const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
@@ -781,7 +781,7 @@
       stats: [
         { id: 's1', value: String(EXCEL_TEACHERS.length), label: 'Guru & Tenaga Kependidikan', linkText: 'Lihat Daftar →', target: '#direktori' },
         { id: 's2', value: String(ALL_STUDENTS.length), label: 'Peserta Didik Terdata (14 Rombel)', linkText: 'Lihat Daftar →', target: '#direktori' },
-        { id: 's3', value: 'A', label: 'Akreditasi Madrasah', linkText: '', target: '#profil' },
+        { id: 's3', value: 'B', label: 'Akreditasi Madrasah', linkText: '', target: '#profil' },
         { id: 's4', value: '6+', label: 'Program & Ekstrakurikuler', linkText: '', target: '#program' }
       ],
       programs: [
@@ -813,11 +813,16 @@
 
     function normalizeState(p) {
       const src = (p && typeof p === 'object') ? p : {};
+      const mergedStats = Array.isArray(src.stats) && src.stats.length
+        ? src.stats.map(st => st.id === 's3' && String(st.value || '').trim().toUpperCase() === 'A' ? { ...st, value: 'B' } : st)
+        : DEFAULT_DATA.stats;
+
       return {
         ...DEFAULT_DATA,
         ...src,
         school: { ...DEFAULT_DATA.school, ...(src.school || {}), ppdbUrl: PPDB_FORM_PERMANENT },
-        cloud: { ...DEFAULT_DATA.cloud, ...(src.cloud || {}) },
+        cloud: { ...CLOUD_CONFIG_DEFAULT, ...(src.cloud || {}), endpointUrl: (src.cloud && src.cloud.endpointUrl) || CLOUD_CONFIG_DEFAULT.endpointUrl },
+        stats: mergedStats,
         teachers: Array.isArray(src.teachers) && src.teachers.length ? src.teachers : EXCEL_TEACHERS,
         students: Array.isArray(src.students) && src.students.length ? src.students : ALL_STUDENTS,
         programs: Array.isArray(src.programs) && src.programs.length ? src.programs.map(pr => ({
@@ -879,20 +884,17 @@
 
     async function pullCloudState(showAlert = false) {
       const c = state.cloud || {};
-      const url = (c.endpointUrl || '').trim();
+      const url = (c.endpointUrl || CLOUD_CONFIG_DEFAULT.endpointUrl).trim();
       if (!url) {
         setSyncFooter('Mode Lokal (Atur Endpoint di Panel Admin → Sinkron Online)', false);
         return;
       }
       try {
         const sep = url.includes('?') ? '&' : '?';
-        const getUrl = c.provider === 'apps_script'
-          ? `${url}${sep}action=get_state&_ts=${Date.now()}`
-          : `${url}${sep}t=${Date.now()}`;
+        const getUrl = `${url}${sep}action=get_state&_ts=${Date.now()}`;
         const res = await fetch(getUrl, {
           method: 'GET',
           redirect: 'follow',
-          headers: c.provider === 'jsonbin' && c.apiKey ? { 'X-Master-Key': c.apiKey.trim() } : {},
           cache: 'no-store'
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -904,18 +906,21 @@
           throw new Error('Respons GET bukan JSON valid (cek akses Deployment GAS: Anyone)');
         }
         const remote = json.record || json.data || json.state || null;
-        if (remote && (Array.isArray(remote.news) || Array.isArray(remote.programs) || Array.isArray(remote.gallery))) {
+        if (remote && (Array.isArray(remote.news) || Array.isArray(remote.programs) || Array.isArray(remote.gallery) || Array.isArray(remote.stats))) {
           const remoteTs = Number(remote.updatedAt || json.updatedAt || 0);
-          if (showAlert || remoteTs === 0 || remoteTs >= Number(state.updatedAt || 0)) {
-            const localCloud = { ...state.cloud };
-            const localCreds = { ...state.creds };
-            state = normalizeState(remote);
-            state.cloud = { ...localCloud, ...(remote.cloud || {}), apiKey: localCloud.apiKey || '' };
-            state.creds = localCreds;
-            state.updatedAt = remoteTs || Date.now();
-            saveLocalOnly(state);
-            renderAll();
-          }
+          const localCloud = { ...state.cloud };
+          const localCreds = { ...state.creds };
+          state = normalizeState(remote);
+          state.cloud = {
+            ...CLOUD_CONFIG_DEFAULT,
+            ...localCloud,
+            endpointUrl: localCloud.endpointUrl || CLOUD_CONFIG_DEFAULT.endpointUrl,
+            apiKey: localCloud.apiKey || CLOUD_CONFIG_DEFAULT.apiKey
+          };
+          state.creds = localCreds;
+          state.updatedAt = remoteTs || Date.now();
+          saveLocalOnly(state);
+          renderAll();
           setSyncFooter('Online Real-Time • ' + new Date().toLocaleTimeString('id-ID'), true);
           if (showAlert) alert('Data terbaru berhasil ditarik dari Cloud.');
         } else {
@@ -929,7 +934,7 @@
 
     async function pushCloudState(showAlert = false) {
       const c = state.cloud || {};
-      const url = (c.endpointUrl || '').trim();
+      const url = (c.endpointUrl || CLOUD_CONFIG_DEFAULT.endpointUrl).trim();
       if (!url) {
         setSyncFooter('Mode Lokal (Simpan di browser ini saja)', false);
         return false;
@@ -937,11 +942,11 @@
       setSyncFooter('Menyimpan ke Cloud...', false);
       try {
         const cleanData = buildCloudPayload();
-        const isGas = c.provider === 'apps_script';
+        const isGas = (c.provider || 'apps_script') === 'apps_script';
         const bodyObj = isGas
           ? {
               action: 'save_state',
-              token: (c.apiKey || '').trim(),
+              token: (c.apiKey || CLOUD_CONFIG_DEFAULT.apiKey).trim(),
               updatedAt: cleanData.updatedAt,
               data: cleanData,
               state: cleanData
@@ -971,12 +976,7 @@
         }
 
         if (isGas) {
-          const sep = url.includes('?') ? '&' : '?';
-          await fetch(`${url}${sep}action=get_state&_ts=${Date.now()}`, {
-            method: 'GET',
-            redirect: 'follow',
-            cache: 'no-store'
-          }).catch(() => {});
+          await pullCloudState(false);
         }
 
         setSyncFooter('Tersinkron Online • ' + new Date().toLocaleTimeString('id-ID'), true);
@@ -1489,7 +1489,7 @@
         fieldsHtml = `
           <div class="grid md:grid-cols-2 gap-4">
             <label class="text-xs font-bold uppercase text-slate-600">Kategori<input id="fmTag" value="${escapeAttr(item.tag||'Pengumuman')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
-            <label class="text-xs font-bold uppercase text-slate-600">Tanggal Publikasi<input id="fmDate" type="date" value="${escapeAttr(item.date||'2026-12-31')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
+            <label class="text-xs font-bold uppercase text-slate-600">Tanggal Publikasi<input id="fmDate" type="date" value="${escapeAttr(item.date||'2027-01-01')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Judul Berita / Pengumuman<input id="fmTitle" value="${escapeAttr(item.title||'')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Penulis / Bagian (Opsional)<input id="fmAuthor" value="${escapeAttr(item.author||'Tata Usaha MIN 5')}" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal"></label>
             <label class="text-xs font-bold uppercase text-slate-600 md:col-span-2">Isi Pengumuman<textarea id="fmBody" rows="4" class="mt-1.5 w-full px-3.5 py-2.5 rounded-xl border text-sm font-normal">${escapeHtml(item.body||'')}</textarea></label>
@@ -1851,36 +1851,5 @@
     renderAll();
     pullCloudState(false);
   </script>
-  <script>
-  const MIN5_GAS_URL = 'https://script.google.com/macros/s/AKfycbyZWCKp64JAXD6CI3lCwSZ3RTEGdKJsfLf9xImfqSHwtjUqwa_USGvPrfbfMPoXB3Rr/exec';
-
-  async function sinkronOtomatisDariCloud() {
-    try {
-      const res = await fetch(MIN5_GAS_URL + '?t=' + Date.now(), {
-        method: 'GET',
-        redirect: 'follow',
-        cache: 'no-store'
-      });
-      const json = await res.json();
-      if (!json || !json.ok || !json.data) return;
-
-      const data = json.data;
-      // Simpan ke localStorage agar fungsi render bawaan portal ikut membaca data terbaru
-      localStorage.setItem('min5_portal_state_v1', JSON.stringify(data));
-
-      // Jika portal punya fungsi render global, panggil langsung
-      if (typeof window.renderPortal === 'function') {
-        window.renderPortal(data);
-      } else if (typeof window.renderAll === 'function') {
-        window.renderAll();
-      }
-      console.log('[MIN5 SYNC] Data berhasil disinkronkan dari Google Sheets.');
-    } catch (err) {
-      console.error('[MIN5 SYNC] Gagal menarik data dari Cloud:', err);
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', sinkronOtomatisDariCloud);
-</script>
 </body>
 </html>
