@@ -31,13 +31,13 @@
         .hero-gradient { background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #0284c7 100%); }
         .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-        .admin-only { display: none; }
-        body.is-admin .admin-only { display: inline-flex; }
+        body:not(.is-admin) .admin-only { display: none !important; }
+        body.is-admin .admin-only { display: inline-flex !important; }
+        section[id] { scroll-margin-top: 96px; }
     </style>
 </head>
 <body class="font-sans text-slate-700 bg-white antialiased">
 
-    <!-- Topbar -->
     <div class="bg-madrasah-900 text-emerald-100 text-xs py-2 hidden sm:block">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
             <div class="flex items-center gap-5">
@@ -51,10 +51,9 @@
         </div>
     </div>
 
-    <!-- Header -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
-            <a href="#beranda" class="flex items-center gap-3">
+            <a href="#beranda" class="flex items-center gap-3 shrink-0">
                 <div class="w-11 h-11 rounded-xl bg-madrasah-900 p-0.5 flex items-center justify-center overflow-hidden">
                     <img src="logo-min5.jpg" alt="Logo MIN 5 Pesisir Selatan"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -62,23 +61,23 @@
                     <span class="hidden text-white font-extrabold text-sm items-center justify-center w-full h-full">M5</span>
                 </div>
                 <div>
-                    <span class="block text-base sm:text-lg font-extrabold text-madrasah-900 leading-tight">MIN 5 Pesisir Selatan</span>
-                    <span class="block text-[11px] font-semibold text-pesisir-700">Kementerian Agama Kab. Pesisir Selatan</span>
+                    <span class="block text-base font-extrabold text-madrasah-900 leading-tight">MIN 5 Pesisir Selatan</span>
+                    <span class="block text-[11px] font-semibold text-pesisir-700">Kemenag Kab. Pesisir Selatan</span>
                 </div>
             </a>
 
-            <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600">
+            <nav class="hidden lg:flex items-center gap-4 text-sm font-semibold text-slate-600">
                 <a href="#beranda" class="hover:text-madrasah-600">Beranda</a>
                 <a href="#profil" class="hover:text-madrasah-600">Profil</a>
-                <a href="#berita" class="hover:text-madrasah-600">Berita & Galeri</a>
-                <a href="#direktori" class="hover:text-madrasah-600">Direktori Guru</a>
-                <a href="#siswa" class="hover:text-madrasah-600">Data Siswa</a>
-                <a href="#ppdb" class="px-4 py-2 rounded-full bg-madrasah-600 text-white hover:bg-madrasah-700">PPDB 2026/2027</a>
-                <button id="btn-admin-open" onclick="openAdminModal()" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50">Admin</button>
-                <button onclick="logoutAdmin()" class="admin-only text-xs px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700">Keluar</button>
+                <a href="#berita" class="hover:text-madrasah-600">Berita</a>
+                <a href="#direktori" class="hover:text-madrasah-600">Guru</a>
+                <a href="#siswa" class="hover:text-madrasah-600">Siswa</a>
+                <a href="#ppdb" class="px-3.5 py-2 rounded-full bg-madrasah-600 text-white hover:bg-madrasah-700">PPDB</a>
+                <button id="btn-admin-open" type="button" onclick="openAdminModal()" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50">Admin</button>
+                <button type="button" onclick="logoutAdmin()" class="admin-only items-center text-xs px-3 py-1.5 rounded-lg bg-rose-600 text-white hover:bg-rose-700">Keluar</button>
             </nav>
 
-            <button id="menu-btn" class="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menu">
+            <button id="menu-btn" type="button" class="lg:hidden p-2.5 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menu">
                 <i class="fa-solid fa-bars text-xl"></i>
             </button>
         </div>
@@ -89,11 +88,10 @@
             <a href="#direktori" class="mobile-link block px-3 py-2 rounded-lg font-semibold">Direktori Guru</a>
             <a href="#siswa" class="mobile-link block px-3 py-2 rounded-lg font-semibold">Data Siswa</a>
             <a href="#ppdb" class="mobile-link block px-3 py-2 rounded-lg font-semibold text-madrasah-700">PPDB 2026/2027</a>
-            <button onclick="openAdminModal()" class="mobile-link w-full text-left px-3 py-2 rounded-lg font-semibold text-slate-700">Login Admin</button>
+            <button type="button" onclick="openAdminModal()" class="mobile-link w-full text-left px-3 py-2 rounded-lg font-semibold text-slate-700">Login Admin</button>
         </div>
     </header>
 
-    <!-- Hero -->
     <section id="beranda" class="hero-gradient text-white py-16 md:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-5">
@@ -104,7 +102,7 @@
                     MIN 5 Pesisir Selatan
                 </h1>
                 <p class="text-emerald-50/90 text-base sm:text-lg max-w-2xl">
-                    Portal resmi informasi madrasah, berita & galeri kegiatan, direktori pendidik, data siswa, serta pendaftaran peserta didik baru Tahun Pelajaran 2026/2027.
+                    Portal resmi informasi madrasah, direktori pendidik & tenaga kependidikan, data siswa, serta pendaftaran peserta didik baru Tahun Pelajaran 2026/2027.
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
                     <a id="hero-ppdb-link" href="https://forms.google.com" target="_blank" rel="noopener"
@@ -130,7 +128,6 @@
         </div>
     </section>
 
-    <!-- Profil Ringkas -->
     <section id="profil" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
         <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50">
             <p class="text-xs font-bold uppercase text-madrasah-700">Kepala Madrasah</p>
@@ -149,24 +146,21 @@
         </div>
     </section>
 
-    <!-- Berita & Galeri -->
-    <section id="berita" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section id="berita" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
                 <span class="text-xs font-bold uppercase bg-pesisir-100 text-pesisir-700 px-3 py-1 rounded-full">Informasi Publik</span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Berita & Galeri Kegiatan</h2>
             </div>
             <div class="admin-only gap-2">
-                <button onclick="openMediaModal('news')" class="px-4 py-2 rounded-xl bg-madrasah-600 text-white text-xs font-bold hover:bg-madrasah-700">+ Berita</button>
-                <button onclick="openMediaModal('gallery')" class="px-4 py-2 rounded-xl bg-pesisir-600 text-white text-xs font-bold hover:bg-pesisir-700">+ Galeri</button>
+                <button type="button" onclick="openMediaModal('news')" class="px-4 py-2 rounded-xl bg-madrasah-600 text-white text-xs font-bold hover:bg-madrasah-700">+ Berita</button>
+                <button type="button" onclick="openMediaModal('gallery')" class="px-4 py-2 rounded-xl bg-pesisir-600 text-white text-xs font-bold hover:bg-pesisir-700">+ Galeri</button>
             </div>
         </div>
-
         <div id="list-berita" class="grid md:grid-cols-3 gap-6"></div>
         <div id="list-galeri" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- Direktori Guru -->
     <section id="direktori" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
@@ -208,13 +202,12 @@
         </div>
     </section>
 
-    <!-- Data Siswa (Import/Export Excel + Fallback Aman) -->
     <section id="siswa" class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
             <div>
                 <span class="text-xs font-bold uppercase bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Database Siswa</span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Data Siswa (<span id="total-siswa">0</span>)</h2>
-                <p class="text-sm text-slate-500 mt-1">Kolom standar: <code>No, Rombel, Nama Siswa, NIS, NISN, Status</code>. Mendukung import/export Excel.</p>
+                <p class="text-sm text-slate-500 mt-1">Urutan kolom: <code>No, Rombel, Nama Siswa, NIS, NISN, Status</code>.</p>
             </div>
             <div class="flex flex-wrap gap-2 items-center">
                 <input id="cari-siswa" type="text" oninput="renderSiswa()" placeholder="Cari nama / NIS / NISN..."
@@ -222,11 +215,11 @@
                 <select id="filter-rombel" onchange="renderSiswa()" class="px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
                     <option value="">Semua Rombel</option>
                 </select>
-                <label class="admin-only px-3.5 py-2.5 rounded-xl bg-pesisir-600 text-white text-xs font-bold cursor-pointer hover:bg-pesisir-700">
+                <label class="admin-only items-center px-3.5 py-2.5 rounded-xl bg-pesisir-600 text-white text-xs font-bold cursor-pointer hover:bg-pesisir-700">
                     Import Excel
                     <input id="file-excel-siswa" type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="importSiswaExcel(event)">
                 </label>
-                <button onclick="exportSiswaExcel()" class="px-3.5 py-2.5 rounded-xl border border-madrasah-600 text-madrasah-700 text-xs font-bold hover:bg-madrasah-50">
+                <button type="button" onclick="exportSiswaExcel()" class="px-3.5 py-2.5 rounded-xl border border-madrasah-600 text-madrasah-700 text-xs font-bold hover:bg-madrasah-50">
                     Export Excel
                 </button>
             </div>
@@ -251,7 +244,6 @@
         </div>
     </section>
 
-    <!-- PPDB -->
     <section id="ppdb" class="py-16 hero-gradient text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 space-y-4">
@@ -265,7 +257,7 @@
             </div>
             <div class="lg:col-span-5 bg-white text-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
                 <h3 class="font-extrabold text-lg text-slate-900">Formulir & Rekap PPDB</h3>
-                <p class="text-sm text-slate-600">Klik tombol di bawah untuk membuka formulir pendaftaran online (upload berkas KK, Akta, PKH, KIP, PIP).</p>
+                <p class="text-sm text-slate-600">Klik tombol di bawah untuk membuka formulir pendaftaran online.</p>
                 <a id="card-ppdb-link" href="https://forms.google.com" target="_blank" rel="noopener"
                    class="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-madrasah-600 text-white font-bold hover:bg-madrasah-700 transition">
                     <i class="fa-solid fa-up-right-from-square"></i> Buka Link Formulir PPDB
@@ -279,7 +271,6 @@
         </div>
     </section>
 
-    <!-- Footer -->
     <footer id="kontak" class="bg-slate-900 text-slate-300 py-10 text-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <p>&copy; <span id="tahun"></span> MIN 5 Pesisir Selatan • Jl. Raya Pasar Baru, Kec. Bayang</p>
@@ -287,40 +278,38 @@
         </div>
     </footer>
 
-    <!-- Modal Admin -->
     <div id="modal-admin" class="fixed inset-0 z-50 hidden bg-slate-950/60 items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
             <h3 class="font-extrabold text-lg text-slate-900">Login Admin Madrasah</h3>
             <input id="admin-pass" type="password" placeholder="Masukkan sandi admin..."
                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
             <div class="flex justify-end gap-2">
-                <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl border text-sm">Batal</button>
-                <button onclick="loginAdmin()" class="px-4 py-2 rounded-xl bg-madrasah-600 text-white text-sm font-bold">Masuk</button>
+                <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-xl border text-sm">Batal</button>
+                <button type="button" onclick="loginAdmin()" class="px-4 py-2 rounded-xl bg-madrasah-600 text-white text-sm font-bold">Masuk</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Tambah Berita / Galeri -->
     <div id="modal-media" class="fixed inset-0 z-50 hidden bg-slate-950/60 items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-3 shadow-2xl">
             <h3 id="modal-media-title" class="font-extrabold text-lg text-slate-900">Tambah Konten</h3>
             <input id="media-judul" type="text" placeholder="Judul..." class="w-full px-3 py-2 rounded-xl border text-sm">
-            <input id="media-url" type="text" placeholder="URL Gambar / YouTube / Instagram..." class="w-full px-3 py-2 rounded-xl border text-sm">
+            <input id="media-url" type="text" placeholder="URL Gambar / YouTube..." class="w-full px-3 py-2 rounded-xl border text-sm">
             <textarea id="media-isi" rows="3" placeholder="Ringkasan..." class="w-full px-3 py-2 rounded-xl border text-sm"></textarea>
             <div class="flex justify-end gap-2 pt-2">
-                <button onclick="closeMediaModal()" class="px-4 py-2 rounded-xl border text-sm">Batal</button>
-                <button onclick="saveMedia()" class="px-4 py-2 rounded-xl bg-madrasah-600 text-white text-sm font-bold">Simpan</button>
+                <button type="button" onclick="closeMediaModal()" class="px-4 py-2 rounded-xl border text-sm">Batal</button>
+                <button type="button" onclick="saveMedia()" class="px-4 py-2 rounded-xl bg-madrasah-600 text-white text-sm font-bold">Simpan</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Konfigurasi
         const LINK_FORM_PPDB = "https://forms.google.com";
-        const APPS_SCRIPT_URL = ""; // Isi URL Web App Google Apps Script jika ingin sync cloud
-        const STORAGE_KEY = "min5_pessel_portal_v5";
+        const APPS_SCRIPT_URL = "";
+        const STORAGE_KEYS = ["min5_pessel_portal_v5", "min5_pessel_portal_final_v4"];
         const ADMIN_HASH_KEY = "min5_admin_auth_v1";
 
+        document.body.classList.remove("is-admin");
         document.getElementById("hero-ppdb-link").href = LINK_FORM_PPDB;
         document.getElementById("card-ppdb-link").href = LINK_FORM_PPDB;
         document.getElementById("tahun").textContent = new Date().getFullYear();
@@ -368,12 +357,8 @@
         ];
 
         const defaultState = {
-            news: [
-                { id: 1, judul: "Pembukaan PPDB TP 2026/2027", url: "", isi: "Pendaftaran peserta didik baru dibuka secara daring melalui formulir resmi MIN 5 Pesisir Selatan." }
-            ],
-            gallery: [
-                { id: 1, judul: "Latihan Pramuka Gudep 02.077 - 02.078", url: "", isi: "Kegiatan kepramukaan penggalang di lingkungan madrasah." }
-            ],
+            news: [{ id: 1, judul: "Pembukaan PPDB TP 2026/2027", url: "", isi: "Pendaftaran peserta didik baru dibuka secara daring melalui formulir resmi MIN 5 Pesisir Selatan." }],
+            gallery: [{ id: 1, judul: "Latihan Pramuka Gudep 02.077 - 02.078", url: "", isi: "Kegiatan kepramukaan penggalang di lingkungan madrasah." }],
             students: []
         };
 
@@ -381,22 +366,23 @@
         let activeMediaType = "news";
 
         function loadLocalState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return structuredClone(defaultState);
-                const parsed = JSON.parse(raw);
-                return {
-                    news: Array.isArray(parsed.news) ? parsed.news : structuredClone(defaultState.news),
-                    gallery: Array.isArray(parsed.gallery) ? parsed.gallery : structuredClone(defaultState.gallery),
-                    students: Array.isArray(parsed.students) ? parsed.students : []
-                };
-            } catch {
-                return structuredClone(defaultState);
+            for (const key of STORAGE_KEYS) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (!raw) continue;
+                    const p = JSON.parse(raw);
+                    return {
+                        news: Array.isArray(p.news) ? p.news : structuredClone(defaultState.news),
+                        gallery: Array.isArray(p.gallery) ? p.gallery : structuredClone(defaultState.gallery),
+                        students: Array.isArray(p.students) ? p.students : []
+                    };
+                } catch {}
             }
+            return structuredClone(defaultState);
         }
 
         function saveLocalState() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(portalState));
+            localStorage.setItem(STORAGE_KEYS[0], JSON.stringify(portalState));
         }
 
         function esc(v) {
@@ -439,7 +425,7 @@
                         <p class="text-sm text-slate-600 mt-2">${esc(n.isi)}</p>
                     </div>
                     <div class="pt-4 admin-only justify-end">
-                        <button onclick="deleteMedia('news', ${n.id})" class="text-xs text-rose-600 font-bold">Hapus</button>
+                        <button type="button" onclick="deleteMedia('news', ${n.id})" class="text-xs text-rose-600 font-bold">Hapus</button>
                     </div>
                 </article>
             `).join("");
@@ -455,7 +441,7 @@
                         <h3 class="font-bold text-slate-900">${esc(g.judul)}</h3>
                         <p class="text-xs text-slate-600">${esc(g.isi)}</p>
                         <div class="admin-only justify-end">
-                            <button onclick="deleteMedia('gallery', ${g.id})" class="text-xs text-rose-600 font-bold">Hapus</button>
+                            <button type="button" onclick="deleteMedia('gallery', ${g.id})" class="text-xs text-rose-600 font-bold">Hapus</button>
                         </div>
                     </div>
                 `;
@@ -480,7 +466,7 @@
 
             document.getElementById("total-siswa").textContent = students.length;
             if (!filtered.length) {
-                document.getElementById("tbody-siswa").innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Belum ada data siswa. Gunakan tombol Import Excel (mode Admin) untuk memuat data.</td></tr>`;
+                document.getElementById("tbody-siswa").innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Belum ada data siswa tersimpan di perangkat ini. Masuk mode Admin lalu klik Import Excel.</td></tr>`;
                 return;
             }
 
@@ -488,7 +474,7 @@
                 <tr class="hover:bg-slate-50">
                     <td class="py-2 px-3 text-center text-slate-400">${esc(s.no || i + 1)}</td>
                     <td class="py-2 px-3">${esc(s.rombel || "-")}</td>
-                    <td class="py-2 px-3 font-semibold text-slate-800">${esc(s.nama || "-")}</td>
+                    <td class="py-2 px-3 font-semibold text-slate-800">${esc(s.nama || s["Nama Siswa"] || "-")}</td>
                     <td class="py-2 px-3 font-mono">${esc(s.nis || "-")}</td>
                     <td class="py-2 px-3 font-mono">${esc(s.nisn || "-")}</td>
                     <td class="py-2 px-3">${esc(s.status || "Aktif")}</td>
@@ -535,7 +521,6 @@
             XLSX.writeFile(wb, "data-siswa-min5-pessel.xlsx");
         }
 
-        // Admin Auth
         function openAdminModal() {
             const m = document.getElementById("modal-admin");
             m.classList.remove("hidden");
@@ -571,7 +556,6 @@
             document.body.classList.remove("is-admin");
         }
 
-        // Media CRUD
         function openMediaModal(type) {
             activeMediaType = type;
             document.getElementById("modal-media-title").textContent = type === "news" ? "Tambah Berita" : "Tambah Galeri";
@@ -605,7 +589,6 @@
             pushCloudState();
         }
 
-        // Cloud Sync (read-first)
         async function pullCloudState() {
             if (!APPS_SCRIPT_URL) return;
             try {
