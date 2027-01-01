@@ -57,7 +57,7 @@
           <span id="heroBadge">Madrasah Ramah Anak • Pesisir Pantai Pasar Baru</span>
         </div>
         <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-          Mencetak Generasi Islami, Cerdas, dan Berakhlak Mulia di Lingkungan Pesisir yang Nyaman
+          Mencetak Generasi Islami, Cerdas, dan Berakhlak Mulia di Lingkungan Madrasah yang Nyaman
         </h1>
         <p id="heroDesc" class="text-teal-50/95 text-base sm:text-lg max-w-2xl leading-relaxed">
           Selamat datang di portal resmi MIN 5 Pesisir Selatan. Kami menghadirkan lingkungan belajar yang sejuk, asri, aman, dan ramah anak di Kecamatan Bayang untuk mendukung tumbuh kembang prestasi serta karakter siswa.
@@ -1851,5 +1851,36 @@
     renderAll();
     pullCloudState(false);
   </script>
+  <script>
+  const MIN5_GAS_URL = 'https://script.google.com/macros/s/AKfycbyZWCKp64JAXD6CI3lCwSZ3RTEGdKJsfLf9xImfqSHwtjUqwa_USGvPrfbfMPoXB3Rr/exec';
+
+  async function sinkronOtomatisDariCloud() {
+    try {
+      const res = await fetch(MIN5_GAS_URL + '?t=' + Date.now(), {
+        method: 'GET',
+        redirect: 'follow',
+        cache: 'no-store'
+      });
+      const json = await res.json();
+      if (!json || !json.ok || !json.data) return;
+
+      const data = json.data;
+      // Simpan ke localStorage agar fungsi render bawaan portal ikut membaca data terbaru
+      localStorage.setItem('min5_portal_state_v1', JSON.stringify(data));
+
+      // Jika portal punya fungsi render global, panggil langsung
+      if (typeof window.renderPortal === 'function') {
+        window.renderPortal(data);
+      } else if (typeof window.renderAll === 'function') {
+        window.renderAll();
+      }
+      console.log('[MIN5 SYNC] Data berhasil disinkronkan dari Google Sheets.');
+    } catch (err) {
+      console.error('[MIN5 SYNC] Gagal menarik data dari Cloud:', err);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', sinkronOtomatisDariCloud);
+</script>
 </body>
 </html>
